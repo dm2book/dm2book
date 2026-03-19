@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoekDirect – Nooit meer DM chaos voor kappers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --cream: #f5f0e8;
+  --warm: #ede6da;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --green: #2d6a4f;
+  --green-light: #52b788;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --border: #e0d8cc;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;transition:background .5s,color .5s}
+section,nav,footer,div.dash-card,div.booking-card,div.t-card,div.auto-card,div.price-card,div.stat-box,div.faq-item,div.obj-card,div.mini-cta,div.step-box,div.feature-icon,div.pn-box,div.rem-item,div.trust-bar,div.trust-item{transition:background .4s,border-color .4s,color .4s}
+
+/* STICKY WA BUTTON */
+.sticky-wa{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.sticky-wa-btn{display:flex;align-items:center;gap:.6rem;background:#25D366;color:white;padding:.75rem 1.2rem;border-radius:50px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .2s;white-space:nowrap}
+.sticky-wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.5)}
+.sticky-wa-btn .wa-icon{font-size:1.2rem;flex-shrink:0}
+.sticky-pulse{width:12px;height:12px;background:#25D366;border-radius:50%;position:absolute;top:-2px;right:-2px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.visitor-pill{background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:white;font-size:.72rem;font-weight:600;padding:.35rem .8rem;border-radius:50px;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.visitor-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse 1.5s infinite;flex-shrink:0}
+
+/* TRUST BAR */
+.trust-bar{background:var(--black);padding:1.5rem;border-bottom:1px solid rgba(255,255,255,.06);min-height:auto}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.trust-item{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.45);font-size:.8rem;font-weight:600;white-space:nowrap}
+.trust-item .ti{font-size:1.1rem}
+
+/* FREE MONTH BANNER */
+.free-banner{background:linear-gradient(90deg,#1a2e1f,#0f4025);border:1px solid rgba(82,183,136,.3);border-radius:14px;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.free-banner .fb-icon{font-size:1.5rem;flex-shrink:0}
+.free-banner p{color:rgba(255,255,255,.85);font-size:.88rem;line-height:1.5;flex:1}
+.free-banner strong{color:#86efac}
+.free-banner .fb-badge{background:var(--green-light);color:var(--black);font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
+
+/* OBJECTIONS */
+#objections{background:var(--cream);min-height:auto;padding:3.5rem 1.5rem}
+.obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:900px}
+.obj-card{background:var(--card);border-radius:16px;padding:1.4rem;border:1.5px solid var(--border)}
+.obj-q{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:.65rem;font-style:italic}
+.obj-q::before{content:'"';font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--border);display:block;line-height:.5;margin-bottom:.4rem}
+.obj-a{font-size:.85rem;color:var(--text);line-height:1.6}
+.obj-a strong{color:var(--green)}
+
+/* DEMO BANNER */
+.demo-banner{background:#111;color:var(--gold-light);text-align:center;padding:.5rem 1rem;font-size:.75rem;font-weight:600;letter-spacing:.03em;position:fixed;top:0;left:0;right:0;z-index:200}
+
+/* NAV */
+nav{position:fixed;top:78px;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.5rem;background:rgba(245,240,232,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--black)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.83rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--black)}
+.nav-cta{background:var(--black)!important;color:var(--cream)!important;padding:.4rem 1rem;border-radius:50px;font-weight:700!important;font-size:.8rem!important}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--black);border-radius:2px}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--black);text-decoration:none}
+.close-btn{position:absolute;top:1.2rem;right:1.5rem;font-size:1.4rem;cursor:pointer;background:none;border:none;color:var(--black)}
+.mobile-cta-btn{background:var(--gold)!important;color:var(--black)!important;padding:.9rem 2.2rem;border-radius:50px;font-weight:800!important;font-size:.95rem!important;margin-top:.5rem}
+
+/* SHARED */
+.section-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4.5vw,2.7rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:.8rem}
+.section-desc{font-size:.97rem;color:var(--muted);line-height:1.7;margin-bottom:2.2rem;max-width:520px}
+.container{max-width:1100px;margin:0 auto;width:100%}
+section{padding:5rem 1.5rem 3.5rem}
+
+/* BUTTONS */
+.btn-gold{display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:var(--black);padding:.85rem 1.7rem;border-radius:50px;font-weight:800;font-size:.92rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.35)}
+.btn-outline{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--gold-light);padding:.85rem 1.7rem;border-radius:50px;border:2px solid rgba(201,168,76,.4);font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MINI CTA */
+.mini-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding:1.1rem 1.4rem;background:var(--black);border-radius:14px;border:1px solid rgba(201,168,76,.2)}
+.mini-cta p{color:rgba(245,240,232,.75);font-size:.88rem;font-weight:500}
+.mini-cta p strong{color:var(--gold-light)}
+.mini-cta a{display:inline-flex;align-items:center;gap:.35rem;background:var(--gold);color:var(--black);padding:.6rem 1.2rem;border-radius:50px;font-weight:800;font-size:.82rem;text-decoration:none;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.mini-cta a:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* HERO */
+#hero{background:var(--black);color:var(--cream);min-height:90vh;padding-top:10rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 370px;gap:3rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:var(--gold-light);padding:.32rem .9rem;border-radius:50px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.1rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1rem;color:rgba(245,240,232,.65);max-width:440px;line-height:1.7;margin-bottom:1.8rem}
+.hero-bullets{list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.55rem}
+.hero-bullets li{display:flex;align-items:center;gap:.65rem;font-size:.92rem;color:rgba(245,240,232,.85)}
+.hero-bullets li::before{content:'✦';color:var(--gold);font-size:.58rem;flex-shrink:0}
+.hero-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-social{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08)}
+.hero-stat .s-num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);display:block;line-height:1}
+.hero-stat .s-label{font-size:.7rem;color:rgba(245,240,232,.45);margin-top:.15rem;display:block}
+
+/* PHONE MOCKUP */
+.phone-wrap{position:relative}
+.phone-mockup{background:#1a1a1a;border-radius:34px;border:5px solid #252525;padding:1.7rem 1.3rem 2rem;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.phone-mockup::before{content:'';display:block;width:65px;height:5px;background:#333;border-radius:10px;margin:0 auto 1.3rem}
+.dm-bubble{background:#222;border-radius:13px 13px 13px 4px;padding:.7rem .9rem;margin-bottom:.55rem;font-size:.79rem;color:rgba(255,255,255,.75);line-height:1.5}
+.dm-bubble.sent{background:var(--gold);color:var(--black);border-radius:13px 13px 4px 13px;font-weight:500}
+.dm-bubble b{color:var(--gold)}
+.dm-bubble.sent b{color:#5a3e00}
+.dm-bubble.reminder{background:#1a2e1f;border:1px solid #2d6a4f;color:#a7f3d0}
+.floating-badge{position:absolute;bottom:-10px;left:-14px;background:var(--card);border-radius:12px;padding:.65rem .9rem;box-shadow:0 8px 28px rgba(0,0,0,.14);border:1px solid var(--border);display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.floating-badge .fi{font-size:1.1rem}
+.floating-badge strong{display:block;font-size:.8rem;color:var(--black)}
+.floating-badge span{font-size:.68rem;color:var(--muted)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--warm);padding:2.5rem 1.5rem;min-height:auto}
+.t-bar{display:flex;gap:1.2rem;flex-wrap:wrap}
+.t-card{background:var(--card);border-radius:16px;padding:1.3rem 1.5rem;border:1px solid var(--border);flex:1;min-width:220px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.t-card .stars{color:var(--gold);font-size:.82rem;margin-bottom:.4rem}
+.t-card .quote{font-size:.85rem;color:var(--text);line-height:1.6;font-style:italic;margin-bottom:.5rem}
+.t-card .author{font-size:.72rem;font-weight:700;color:var(--muted)}
+.t-card .pill{display:inline-block;background:#f0faf4;color:var(--green);font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;margin-top:.4rem;border:1px solid #86efac}
+
+/* BOOKING */
+#booking{background:var(--cream)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:2.2rem}
+.step-box{background:var(--card);border-radius:13px;padding:1.1rem;border:1.5px solid var(--border);text-align:center}
+.step-num{width:30px;height:30px;border-radius:50%;background:var(--black);color:var(--cream);font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin:0 auto .55rem}
+.step-box strong{display:block;font-size:.83rem;margin-bottom:.2rem}
+.step-box span{font-size:.72rem;color:var(--muted)}
+.step-box.active{border-color:var(--gold)}
+.step-box.active .step-num{background:var(--gold);color:var(--black)}
+.booking-card{background:var(--card);border-radius:20px;padding:1.8rem;box-shadow:0 4px 28px rgba(0,0,0,.07);border:1px solid var(--border)}
+.booking-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:.2rem}
+.demo-note{font-size:.72rem;color:var(--muted);margin-bottom:1.3rem}
+.form-group{margin-bottom:.95rem}
+.form-group label{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+.form-group input,.form-group select{width:100%;padding:.7rem .95rem;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--cream);color:var(--text);outline:none;transition:border-color .2s;appearance:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+.time-btn{padding:.48rem;border:1.5px solid var(--border);border-radius:7px;background:var(--cream);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;text-align:center;transition:all .15s;color:var(--text)}
+.time-btn:hover,.time-btn.active{border-color:var(--gold);background:var(--gold);color:var(--black);font-weight:700}
+.btn-book{width:100%;padding:.85rem;background:var(--black);color:var(--cream);border:none;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s;margin-top:.45rem}
+.btn-book:hover{background:var(--gold);color:var(--black)}
+.confirm-msg{display:none;background:#f0faf4;border:1.5px solid var(--green-light);border-radius:11px;padding:.9rem 1.1rem;color:var(--green);font-weight:600;text-align:center;font-size:.87rem;margin-top:.75rem}
+.booking-right h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:1.1rem}
+.feature-item{display:flex;gap:.85rem;align-items:flex-start;margin-bottom:1.1rem}
+.feature-icon{width:38px;height:38px;border-radius:9px;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.feature-item strong{display:block;font-size:.88rem;margin-bottom:.12rem}
+.feature-item span{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* MOBILE PREVIEW */
+#mobile-preview{background:var(--warm);min-height:auto;padding:3.5rem 1.5rem}
+.phones-row{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.mini-phone-wrap{text-align:center}
+.mini-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.45rem}
+.mini-phone{width:158px;background:#1a1a1a;border-radius:22px;border:3px solid #252525;padding:.9rem .8rem 1.1rem;box-shadow:0 14px 36px rgba(0,0,0,.11);display:inline-block}
+.mini-phone::before{content:'';display:block;width:42px;height:4px;background:#333;border-radius:10px;margin:0 auto .8rem}
+.mini-screen{background:var(--cream);border-radius:9px;padding:.65rem;min-height:190px}
+.mini-title{font-family:'Playfair Display',serif;font-size:.65rem;font-weight:700;color:var(--black);margin-bottom:.45rem;text-align:center}
+.mini-field{background:white;border:1px solid var(--border);border-radius:5px;padding:.28rem .45rem;font-size:.52rem;color:var(--muted);margin-bottom:.28rem}
+.mini-field.filled{color:var(--text);font-weight:600}
+.mini-field.gold{background:#fff8e8;border-color:var(--gold);color:var(--black);font-weight:600}
+.mini-tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.18rem;margin:.28rem 0}
+.mini-t{background:white;border:1px solid var(--border);border-radius:4px;padding:.22rem 0;font-size:.48rem;text-align:center;color:var(--muted)}
+.mini-t.sel{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}
+.mini-btn{background:var(--black);color:white;border-radius:5px;padding:.28rem;font-size:.52rem;font-weight:700;text-align:center;margin-top:.28rem}
+.mini-ok{background:#f0faf4;border:1px solid var(--green-light);border-radius:5px;padding:.28rem;font-size:.49rem;color:var(--green);text-align:center;margin-top:.28rem;font-weight:600}
+.mini-caption{font-size:.72rem;color:var(--muted);margin-top:.55rem}
+
+/* DASHBOARD */
+#dashboard{background:var(--cream)}
+.view-toggle{display:inline-flex;background:var(--warm);border-radius:11px;padding:3px;gap:3px;margin-bottom:1.6rem;border:1.5px solid var(--border)}
+.view-btn{padding:.5rem 1.1rem;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.view-btn.vb-active{background:var(--black);color:var(--cream)}
+.view-btn.vb-inactive{background:transparent;color:var(--muted)}
+.view-btn.vc-active{background:var(--gold);color:var(--black)}
+.dash-layout{display:grid;grid-template-columns:1fr 290px;gap:1.3rem}
+.dash-card{background:var(--card);border-radius:16px;padding:1.4rem;border:1px solid var(--border);box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.dash-card h3{font-family:'Playfair Display',serif;font-size:.97rem;font-weight:700;margin-bottom:1.1rem;display:flex;align-items:center;justify-content:space-between}
+.dash-card h3 span{font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--muted);font-weight:400}
+.dash-note{background:#f0faf4;border:1.5px solid #86efac;border-radius:11px;padding:.8rem 1rem;margin-bottom:1.1rem;display:flex;gap:.55rem;align-items:flex-start}
+.dash-note p{font-size:.81rem;color:var(--green);line-height:1.5}
+.dash-note strong{color:#14532d}
+.appt-row{display:flex;align-items:center;gap:.85rem;padding:.68rem 0;border-bottom:1px solid var(--border)}
+.appt-row:last-child{border-bottom:none}
+.appt-av{width:34px;height:34px;border-radius:50%;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;border:2px solid var(--border)}
+.appt-info{flex:1}
+.appt-info strong{display:block;font-size:.85rem;font-weight:600}
+.appt-info span{font-size:.72rem;color:var(--muted)}
+.appt-btns{display:flex;gap:.28rem}
+.appt-btn{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:.78rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.appt-btn.confirm:hover{background:#f0faf4;border-color:#86efac}
+.appt-btn.remove:hover{background:#fef2f2;border-color:#fca5a5}
+.appt-btn.confirmed{background:#f0faf4;border-color:#86efac}
+.stat-grid{display:flex;flex-direction:column;gap:.65rem}
+.stat-box{background:var(--cream);border-radius:11px;padding:.9rem 1.1rem;border:1px solid var(--border)}
+.stat-box .sl{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.18rem}
+.stat-box .sn{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--black);line-height:1}
+.stat-box .ss{font-size:.7rem;color:var(--green);font-weight:500;margin-top:.12rem}
+.rem-list{display:flex;flex-direction:column;gap:.38rem}
+.rem-item{padding:.45rem .65rem;background:var(--cream);border-radius:7px;font-size:.76rem;color:var(--muted)}
+.client-card{background:var(--card);border-radius:20px;padding:1.8rem;border:1px solid var(--border);max-width:400px;box-shadow:0 4px 28px rgba(0,0,0,.07)}
+.client-header{text-align:center;margin-bottom:1.4rem}
+.client-header .ci{font-size:1.8rem;margin-bottom:.35rem}
+.client-header h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700}
+.client-header p{font-size:.78rem;color:var(--muted)}
+
+/* AUTOMATIONS */
+#automations{background:var(--black);color:var(--cream)}
+#automations .section-title{color:var(--cream)}
+#automations .section-desc{color:rgba(245,240,232,.55)}
+.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.auto-card{background:#141414;border-radius:16px;padding:1.5rem;border:1px solid #222}
+.auto-tag{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.chat-msg{max-width:85%;padding:.65rem .85rem;border-radius:13px;font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.8);background:#1e1e1e;margin-bottom:.45rem}
+.chat-msg.right{margin-left:auto;background:var(--gold);color:var(--black);font-weight:500;border-radius:13px 13px 4px 13px}
+.chat-msg.left{border-radius:13px 13px 13px 4px}
+.chat-msg.green-msg{background:#1a2e1f;border:1px solid #2d6a4f;color:#a7f3d0}
+.chat-msg .lnk{color:#5a3e00;text-decoration:underline;font-weight:700}
+.chat-container{display:flex;flex-direction:column}
+
+/* COMPARISON */
+#comparison{background:var(--warm)}
+.compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.3rem;align-items:start}
+.compare-card{border-radius:18px;padding:1.8rem;border:2px solid transparent}
+.compare-card.bad{background:#fff5f5;border-color:#fecaca}
+.compare-card.good{background:#f0faf4;border-color:#86efac}
+.compare-header{display:flex;align-items:center;gap:.65rem;margin-bottom:1.1rem}
+.compare-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.compare-icon.red{background:#fecaca}
+.compare-icon.grn{background:#86efac}
+.compare-card h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700}
+.compare-card.bad h4{color:#991b1b}
+.compare-card.good h4{color:var(--green)}
+.compare-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.compare-list li{display:flex;align-items:flex-start;gap:.45rem;font-size:.85rem;line-height:1.5}
+.compare-card.bad .compare-list li{color:#7f1d1d}
+.compare-card.good .compare-list li{color:#14532d}
+.vs-col{display:flex;align-items:center;justify-content:center;padding-top:5.5rem}
+.vs-circle{width:44px;height:44px;background:var(--black);color:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem}
+
+/* URGENCY */
+.urgency-bar{background:linear-gradient(90deg,#1a0a00,#2d1500);border:1px solid rgba(201,168,76,.3);border-radius:13px;padding:.95rem 1.3rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.urgency-bar .ui{font-size:1.3rem;flex-shrink:0}
+.urgency-bar p{color:rgba(255,255,255,.8);font-size:.85rem;line-height:1.5;flex:1}
+.urgency-bar strong{color:var(--gold-light)}
+.urgency-bar .spots{background:var(--gold);color:var(--black);font-size:.72rem;font-weight:800;padding:.22rem .65rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
+
+/* FAQ */
+#faq{background:var(--cream);min-height:auto;padding:3.5rem 1.5rem}
+.faq-list{max-width:660px;display:flex;flex-direction:column;gap:.65rem}
+.faq-item{background:var(--card);border-radius:14px;border:1.5px solid var(--border);overflow:hidden}
+.faq-q{width:100%;text-align:left;padding:1rem 1.2rem;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;color:var(--black);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* PRICING */
+#pricing{background:var(--warm);min-height:auto;padding:3.5rem 1.5rem}
+.pricing-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;max-width:640px;margin-bottom:1.8rem}
+.price-card{background:var(--card);border-radius:18px;padding:1.8rem;border:1.5px solid var(--border);text-align:center;position:relative;transition:transform .2s,box-shadow .2s}
+.price-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.price-card.star{background:var(--black);border-color:var(--gold);color:var(--cream)}
+.price-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);font-size:.62rem;font-weight:800;padding:.22rem .75rem;border-radius:50px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.price-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin-bottom:.55rem}
+.price-amount{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;line-height:1;margin-bottom:.18rem}
+.price-period{font-size:.75rem;opacity:.5;margin-bottom:1.2rem}
+.price-features{list-style:none;text-align:left;display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.2rem}
+.price-features li{font-size:.82rem;display:flex;align-items:center;gap:.4rem;opacity:.85}
+.price-features li::before{content:'✓';font-weight:700;color:var(--gold)}
+.btn-price{display:block;width:100%;padding:.75rem;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;border:2px solid var(--black);background:transparent;color:var(--black);transition:all .2s}
+.price-card.star .btn-price{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.btn-price:hover{opacity:.8}
+.price-table{max-width:640px;background:var(--card);border-radius:14px;border:1.5px solid var(--border);overflow:hidden}
+.price-table table{width:100%;border-collapse:collapse;font-size:.82rem}
+.price-table thead tr{background:var(--black);color:var(--cream)}
+.price-table th{padding:.75rem .95rem;text-align:left;font-weight:700;font-size:.78rem}
+.price-table th:not(:first-child){text-align:center}
+.price-table td{padding:.65rem .95rem;border-bottom:1px solid var(--border)}
+.price-table td:not(:first-child){text-align:center}
+.price-table tr:last-child td{border-bottom:none}
+.price-table tr:nth-child(even) td{background:#fafaf8}
+
+/* CTA */
+#cta{background:var(--black);color:var(--cream);text-align:center;min-height:auto;padding:4rem 1.5rem}
+#cta .section-title{color:var(--cream)}
+#cta .section-desc{color:rgba(245,240,232,.55);margin:0 auto 2rem}
+.cta-big{display:inline-flex;align-items:center;gap:.55rem;background:var(--gold);color:var(--black);padding:1.15rem 2.4rem;border-radius:50px;font-weight:800;font-size:1rem;text-decoration:none;transition:all .25s;margin-bottom:.8rem}
+.cta-big:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,168,76,.35)}
+.cta-contacts{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}
+.cta-contact-btn{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(245,240,232,.7);padding:.55rem 1.1rem;border-radius:50px;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s}
+.cta-contact-btn:hover{background:rgba(255,255,255,.12)}
+.cta-gs{display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08)}
+.cta-g{font-size:.78rem;color:rgba(245,240,232,.4);display:flex;align-items:center;gap:.3rem}
+
+/* FOOTER */
+footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,255,.22);font-size:.72rem}
+
+/* TIMELINE */
+.timeline-step{display:flex;gap:1.2rem;align-items:flex-start;padding-bottom:1.5rem;position:relative;padding-left:.5rem;border-left:2px solid rgba(201,168,76,.25)}
+.ts-dot{width:32px;height:32px;border-radius:50%;background:#222;border:2px solid var(--gold);color:var(--gold);font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:-17px}
+.ts-body{padding-top:.2rem;padding-bottom:.5rem}
+.ts-body strong{display:block;font-size:.92rem;color:var(--cream);margin-bottom:.2rem;font-weight:700}
+.ts-body p{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* CALCULATOR */
+.calc-row{margin-bottom:1.2rem}
+.calc-row:last-child{margin-bottom:0}
+.calc-row label{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.calc-row label strong{color:var(--gold);font-size:.9rem}
+.slider{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--border);outline:none;cursor:pointer}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+/* FIELD VALIDATION */
+.field-error{display:none;font-size:.72rem;color:#dc2626;font-weight:600;margin-top:.25rem}
+.form-group.error input,.form-group.error select{border-color:#dc2626}
+.form-group.error .field-error{display:block}
+.form-group.valid input,.form-group.valid select{border-color:var(--green-light)}
+.form-group.valid::after{content:'✓';color:var(--green);font-weight:700;font-size:.85rem;position:absolute;right:.9rem;top:2.4rem}
+.form-group{position:relative}
+
+/* SUCCESS SCREEN */
+.success-screen{background:linear-gradient(135deg,#f0faf4,#e8f5f0);border:2px solid var(--green-light);border-radius:18px;padding:2rem;text-align:center;animation:popIn .4s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.success-icon{font-size:3rem;margin-bottom:.75rem;display:block}
+.success-screen h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--green);margin-bottom:.5rem}
+.success-screen p{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem}
+.success-detail{background:white;border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1.2rem;text-align:left;border:1px solid var(--border)}
+.success-detail .sd-row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid var(--border)}
+.success-detail .sd-row:last-child{border-bottom:none}
+.success-detail .sd-row span:first-child{color:var(--muted);font-weight:500}
+.success-detail .sd-row span:last-child{font-weight:700;color:var(--text)}
+.wa-magic-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;background:#25D366;color:white;padding:.9rem 1.5rem;border-radius:50px;font-weight:800;font-size:.92rem;text-decoration:none;transition:all .2s;width:100%;border:none;cursor:pointer}
+.wa-magic-btn:hover{background:#1fb558;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.success-note{font-size:.72rem;color:var(--muted);margin-top:.7rem}
+
+/* PORTFOLIO */
+#portfolio{background:var(--black);min-height:auto;padding:3.5rem 1.5rem}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+.portfolio-item{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.portfolio-item:hover{transform:scale(1.03)}
+.portfolio-item .p-emoji{font-size:2.5rem}
+.portfolio-item .p-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transition:opacity .2s;display:flex;align-items:flex-end;padding:.75rem}
+.portfolio-item:hover .p-overlay{opacity:1}
+.portfolio-item .p-label{color:white;font-size:.72rem;font-weight:700}
+.portfolio-note{font-size:.8rem;color:rgba(255,255,255,.4);text-align:center}
+
+/* LINK EXPLAINER */
+.link-explain{background:var(--black);min-height:auto;padding:3.5rem 1.5rem}
+.link-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:820px}
+.lc{border-radius:18px;padding:1.8rem;border:1.5px solid}
+.lc.jij{background:#111;border-color:rgba(201,168,76,.3)}
+.lc.klant{background:#0f1a0f;border-color:rgba(82,183,136,.3)}
+.lc-badge{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.28rem .75rem;border-radius:50px;display:inline-block;margin-bottom:1rem}
+.lc.jij .lc-badge{background:rgba(201,168,76,.15);color:var(--gold)}
+.lc.klant .lc-badge{background:rgba(82,183,136,.15);color:var(--green-light)}
+.lc h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.6rem}
+.lc.jij h3{color:var(--cream)}
+.lc.klant h3{color:#a7f3d0}
+.lc p{font-size:.84rem;line-height:1.65;margin-bottom:.9rem}
+.lc.jij p{color:rgba(255,255,255,.55)}
+.lc.klant p{color:rgba(167,243,208,.6)}
+.link-pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:10px;padding:.6rem 1rem;font-size:.8rem;font-weight:700;font-family:monospace}
+.lc.jij .link-pill{background:rgba(201,168,76,.1);color:var(--gold-light);border:1px solid rgba(201,168,76,.25)}
+.lc.klant .link-pill{background:rgba(82,183,136,.1);color:var(--green-light);border:1px solid rgba(82,183,136,.25)}
+.lc-steps{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-top:.75rem}
+.lc-steps li{font-size:.82rem;display:flex;align-items:flex-start;gap:.6rem}
+.lc.jij .lc-steps li{color:rgba(255,255,255,.6)}
+.lc.klant .lc-steps li{color:rgba(167,243,208,.65)}
+
+/* BEFORE AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:820px}
+.ba-card{border-radius:18px;padding:1.8rem;border:2px solid}
+.ba-card.before{background:#fff5f5;border-color:#fecaca}
+.ba-card.after{background:#f0faf4;border-color:#86efac}
+.ba-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+.ba-card.before .ba-label{color:#991b1b}
+.ba-card.after .ba-label{color:var(--green)}
+.ba-msg{border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem;font-size:.82rem;line-height:1.5}
+.ba-card.before .ba-msg{background:#fee2e2;color:#7f1d1d}
+.ba-card.after .ba-msg{background:white;color:var(--text);border:1px solid var(--border)}
+.ba-msg.reply{margin-left:1.5rem}
+.ba-card.before .ba-msg.reply{background:#fecaca}
+.ba-card.after .ba-msg.reply{background:#dcfce7;border-color:#86efac}
+.ba-time{font-size:.68rem;font-weight:600;margin-top:.3rem;opacity:.6;text-align:right}
+
+/* COUNTDOWN */
+.countdown-wrap{background:var(--black);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:1.8rem;text-align:center;max-width:600px}
+.countdown-label{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.countdown-nums{display:flex;gap:1rem;justify-content:center;align-items:center;margin-bottom:1rem}
+.cd-block{background:#111;border:1px solid #2a2a2a;border-radius:12px;padding:.8rem 1.1rem;min-width:70px}
+.cd-block .cn{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);display:block;line-height:1}
+.cd-block .cl{font-size:.62rem;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.cd-sep{font-size:1.8rem;font-weight:900;color:rgba(255,255,255,.2);margin-top:-.5rem}
+
+/* SOCIAL PROOF NUMBERS */
+.proof-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:820px;margin-bottom:2rem}
+.pn-box{background:var(--card);border-radius:16px;padding:1.4rem;text-align:center;border:1px solid var(--border)}
+.pn-box .pn-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--black);line-height:1;display:block}
+.pn-box .pn-label{font-size:.75rem;color:var(--muted);margin-top:.3rem;display:block;line-height:1.4}
+
+/* THEME BAR */
+#themeBar{position:fixed;top:32px;left:0;right:0;z-index:98;background:rgba(245,240,232,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.45rem 1.5rem;transition:background .5s,border-color .5s;overflow:visible}
+.theme-bar-inner{display:flex;align-items:center;gap:.75rem;max-width:1100px;margin:0 auto;flex-wrap:nowrap;overflow:visible}
+.theme-bar-label{font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0}
+.theme-pills{display:flex;gap:.35rem;overflow:hidden;flex-shrink:1}
+.theme-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border-radius:50px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s;white-space:nowrap;flex-shrink:0}
+.theme-pill:hover{border-color:var(--gold);transform:translateY(-1px)}
+.theme-pill.active{background:var(--black);color:var(--cream);border-color:var(--black)}
+.tp-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
+.theme-bar-hint{font-size:.65rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
+@media(max-width:900px){.theme-bar-hint{display:none}}
+@media(max-width:700px){.theme-bar-label{display:none}.theme-pills .theme-pill:nth-child(n+4){display:none}}
+@media(max-width:480px){.theme-pills .theme-pill:nth-child(n+3){display:none}}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #hero{padding:8.5rem 1.5rem 3rem;min-height:auto}
+  .hero-inner{grid-template-columns:1fr}
+  .phone-wrap{display:none}
+  .hero-title{font-size:2rem}
+  .hero-btns{flex-direction:column}
+  .btn-gold,.btn-outline{justify-content:center;text-align:center}
+  .hero-social{gap:1.5rem}
+  .t-bar{flex-direction:column}
+  .booking-grid{grid-template-columns:1fr;gap:2rem}
+  .steps-row{grid-template-columns:1fr;gap:.55rem}
+  .step-box{display:flex;align-items:center;gap:.75rem;text-align:left;padding:.9rem 1rem}
+  .step-num{margin:0;flex-shrink:0}
+  .phones-row{gap:1rem}
+  .mini-phone{width:140px}
+  .dash-layout{grid-template-columns:1fr}
+  .theme-grid{grid-template-columns:repeat(3,1fr)!important}
+  .link-cards,.ba-wrap,.proof-numbers{grid-template-columns:1fr!important}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)!important}
+  .obj-grid{grid-template-columns:1fr!important}
+  .calc-grid{grid-template-columns:1fr!important}
+  .auto-grid{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr;gap:1rem}
+  .vs-col{display:none}
+  .pricing-wrap{grid-template-columns:1fr;max-width:320px}
+  .mini-cta{flex-direction:column;text-align:center}
+  .urgency-bar{flex-direction:column;text-align:center}
+  .cta-big{font-size:.92rem;padding:1rem 1.8rem;width:100%;justify-content:center}
+  .section-title{font-size:1.65rem}
+  section{padding:3.2rem 1.2rem 2.2rem}
+  .hero-social .hero-stat .s-num{font-size:1.4rem}
+}
+@media(max-width:420px){
+  .phones-row{gap:.5rem}
+  .mini-phone{width:125px}
+  .hero-title{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">🎯 Live demo — zo ziet jouw booking tool eruit · <strong>Volledig werkend</strong></div>
+
+<!-- THEME BAR — bovenaan, past hele site aan -->
+<div id="themeBar">
+  <div class="theme-bar-inner">
+    <span class="theme-bar-label">🎨 Kies jouw stijl:</span>
+    <div class="theme-pills">
+      <button class="theme-pill active" onclick="setTheme('classic',this)" data-theme="classic">
+        <span class="tp-dot" style="background:linear-gradient(135deg,#0a0a0a,#c9a84c)"></span>Klassiek Goud
+      </button>
+      <button class="theme-pill" onclick="setTheme('dark',this)" data-theme="dark">
+        <span class="tp-dot" style="background:linear-gradient(135deg,#222,#555)"></span>Zwart &amp; Wit
+      </button>
+      <button class="theme-pill" onclick="setTheme('urban',this)" data-theme="urban">
+        <span class="tp-dot" style="background:linear-gradient(135deg,#0f1923,#00c2ff)"></span>Urban Blauw
+      </button>
+      <button class="theme-pill" onclick="setTheme('rose',this)" data-theme="rose">
+        <span class="tp-dot" style="background:linear-gradient(135deg,#e91e63,#f8bbd0)"></span>Rose Salon
+      </button>
+      <button class="theme-pill" onclick="setTheme('forest',this)" data-theme="forest">
+        <span class="tp-dot" style="background:linear-gradient(135deg,#1b4332,#52b788)"></span>Donker Groen
+      </button>
+    </div>
+
+    <!-- DROPDOWN MET 20 COMBO'S -->
+    <div style="position:relative">
+      <button id="comboBtn" onclick="toggleComboMenu()" style="display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .85rem;border-radius:50px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s;white-space:nowrap">
+        <span id="comboBtnDot" style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#0a0a0a,#c9a84c);flex-shrink:0;border:1px solid rgba(0,0,0,.1)"></span>
+        Meer kleuren ▾
+      </button>
+      <div id="comboMenu" style="display:none;position:fixed;top:115px;right:16px;background:white;border:1.5px solid #e0d8cc;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:.6rem;z-index:9999;width:230px;max-height:60vh;overflow-y:auto">
+        <div style="font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:.3rem .5rem .5rem;border-bottom:1px solid var(--border);margin-bottom:.4rem">20 kleurencombinaties</div>
+        <div id="comboList"></div>
+      </div>
+    </div>
+
+    <span class="theme-bar-hint">👆 Druk op een kleur — hele site past mee</span>
+  </div>
+</div>
+
+<!-- STICKY WA BUTTON -->
+<div class="sticky-wa">
+  <div class="visitor-pill"><div class="visitor-dot"></div><span id="visitorCount">4 kappers</span> bekijken dit nu</div>
+  <a href="https://wa.me/31618314658?text=Hey!%20Ik%20wil%20graag%20BoekDirect%20voor%20mijn%20salon%20%F0%9F%92%87" class="sticky-wa-btn" target="_blank">
+    <span class="wa-icon">💬</span> Stuur me een bericht
+    <span class="sticky-pulse"></span>
+  </a>
+</div>
+
+<nav>
+  <div class="logo">Boek<span>Direct</span></div>
+  <ul class="nav-links">
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#pricing">Prijs</a></li>
+    <li><a href="#cta" class="nav-cta">Start nu</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="closeMenu()">✕</button>
+  <a href="#booking" onclick="closeMenu()">Booking</a>
+  <a href="#dashboard" onclick="closeMenu()">Dashboard</a>
+  <a href="#automations" onclick="closeMenu()">Automations</a>
+  <a href="#pricing" onclick="closeMenu()">Prijs</a>
+  <a href="#cta" class="mobile-cta-btn" onclick="closeMenu()">💬 Start nu</a>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar" style="padding-top:8.8rem">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="ti">📸</span> Werkt met Instagram DM</div>
+    <div class="trust-item"><span class="ti">💬</span> WhatsApp integratie</div>
+    <div class="trust-item"><span class="ti">📱</span> 100% mobiel-vriendelijk</div>
+    <div class="trust-item"><span class="ti">🔒</span> Veilig & privacyvriendelijk</div>
+    <div class="trust-item"><span class="ti">⚡</span> Live binnen 1 week</div>
+    <div class="trust-item"><span class="ti">🇳🇱</span> Gemaakt in Nederland</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">✦ Boekingen automatiseren via DM — 5u/week tijdwinst</div>
+        <h1 class="hero-title">Nooit meer<br><em>DM chaos</em> —<br>laat klanten zelf<br>afspraken boeken</h1>
+        <p class="hero-sub">Boekingen binnen 30 seconden, zonder gedoe. Jij focust op knippen — wij regelen de rest.</p>
+        <ul class="hero-bullets">
+          <li>+12 extra afspraken in je eerste week</li>
+          <li>Automatische reminders = 0 no-shows</li>
+          <li>Auto-reply op elke Instagram DM — 24/7</li>
+          <li>Dashboard met al jouw afspraken op één plek</li>
+        </ul>
+        <div class="hero-btns">
+          <a href="#booking" class="btn-gold">👉 Bekijk de demo →</a>
+          <a href="#cta" class="btn-outline">Wil je dit ook? →</a>
+        </div>
+        <div class="hero-social">
+          <div class="hero-stat"><span class="s-num">+12</span><span class="s-label">extra afspraken week 1</span></div>
+          <div class="hero-stat"><span class="s-num">0</span><span class="s-label">no-shows</span></div>
+          <div class="hero-stat"><span class="s-num">5u</span><span class="s-label">tijdwinst/week</span></div>
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-mockup">
+          <div class="dm-bubble">Hey, kan ik volgende week komen voor knippen? 🙋</div>
+          <div class="dm-bubble sent">Hey! <b>Bedankt voor je bericht 🙌</b><br>Boek hier direct:<br><b>→ salon-roos.boekdirect.nl</b></div>
+          <div class="dm-bubble">Top, ik heb geboekt voor vrijdag 11:00! 😊</div>
+          <div class="dm-bubble reminder">🔔 <strong>Reminder Salon Roos</strong><br>Je afspraak is morgen om <strong>11:00</strong>. Tot dan!</div>
+        </div>
+        <div class="floating-badge">
+          <div class="fi">✅</div>
+          <div><strong>Afspraak bevestigd!</strong><span>Lisa · Verven · Vrijdag 11:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="t-bar">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"Eindelijk geen DM gedoe meer. Klanten boeken zelf en ik zie het direct in mijn dashboard."</div>
+        <div class="author">— Salon Roos, Rotterdam</div>
+        <span class="pill">+12 afspraken in week 1</span>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"Ik hoef niet meer te antwoorden op tijdvragen. De auto-reply doet alles voor me."</div>
+        <div class="author">— Kapper Fatima, Amsterdam</div>
+        <span class="pill">0 no-shows sindsdien</span>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"Voor €50/mnd bespaar ik uren per week. Beste investering voor mijn salon ooit."</div>
+        <div class="author">— Barber Kevin, Utrecht</div>
+        <span class="pill">5u/week teruggewonnen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER DM -->
+<section style="background:var(--cream);min-height:auto;padding:3.5rem 1.5rem">
+  <div class="container">
+    <span class="section-tag">📱 Zo ziet jouw DM-inbox eruit</span>
+    <h2 class="section-title">Voor vs na BoekDirect</h2>
+    <p class="section-desc">Dit is het verschil in je DM-inbox — elke dag, zonder dat jij iets doet.</p>
+    <div class="ba-wrap">
+      <div class="ba-card before">
+        <div class="ba-label">😩 Zonder BoekDirect — jouw inbox nu</div>
+        <div class="ba-msg">Hoi! Kan ik volgende week langs komen?</div>
+        <div class="ba-msg reply">Ja hoor! Wanneer wil je komen? 🤔<div class="ba-time">Jij — na 2 uur</div></div>
+        <div class="ba-msg">Kan donderdag? Wat zijn je tijden?</div>
+        <div class="ba-msg reply">Donderdag kan 10:00, 13:00 of 15:30<div class="ba-time">Jij — na 45 min</div></div>
+        <div class="ba-msg">Super! Dan 13:00 graag 😊 voor knippen</div>
+        <div class="ba-msg reply">Top! Ik heb je ingepland. Tot donderdag!<div class="ba-time">Jij — na 20 min</div></div>
+        <div style="background:#fecaca;border-radius:10px;padding:.7rem .9rem;font-size:.78rem;color:#7f1d1d;margin-top:.8rem;font-weight:600">⏱ Totale tijd: ~30 min heen-en-weer voor 1 afspraak</div>
+      </div>
+      <div class="ba-card after">
+        <div class="ba-label">🚀 Met BoekDirect — volledig automatisch</div>
+        <div class="ba-msg">Hoi! Kan ik volgende week langs komen?</div>
+        <div class="ba-msg reply">Hey! Bedankt voor je bericht 🙌<br>Boek hier direct: → salon-roos.boekdirect.nl<div class="ba-time">Automatisch — 0 seconden</div></div>
+        <div class="ba-msg">Top, ik heb geboekt voor donderdag 13:00! ✅</div>
+        <div style="background:#dcfce7;border-radius:10px;padding:.7rem .9rem;font-size:.78rem;color:var(--green);margin-top:.8rem;font-weight:600">⚡ Totale tijd: 0 seconden — jij hoefde niks te doen</div>
+      </div>
+    </div>
+    <div class="mini-cta" style="max-width:820px;margin-top:2rem">
+      <p><strong>Klaar met de 30 minuten per afspraak?</strong> Dit is de oplossing.</p>
+      <a href="#cta">💬 Ik wil dit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <span class="section-tag" style="color:var(--gold)">📸 Jouw werk</span>
+    <h2 class="section-title" style="color:var(--cream)">Laat je werk voor<br><em style="color:var(--gold);font-style:italic">zich spreken</em></h2>
+    <p class="section-desc" style="color:rgba(245,240,232,.55)">Jouw Instagram-foto's komen hier. Klanten zien je stijl direct — nog voor ze boeken.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" style="background:linear-gradient(135deg,#2d1a0e,#4a2c1a)">
+        <span class="p-emoji">✂️</span>
+        <div class="p-overlay"><span class="p-label">Klassieke fade</span></div>
+      </div>
+      <div class="portfolio-item" style="background:linear-gradient(135deg,#1a0e2d,#2c1a4a)">
+        <span class="p-emoji">🎨</span>
+        <div class="p-overlay"><span class="p-label">Kleurbehandeling</span></div>
+      </div>
+      <div class="portfolio-item" style="background:linear-gradient(135deg,#0e2d1a,#1a4a2c)">
+        <span class="p-emoji">💆</span>
+        <div class="p-overlay"><span class="p-label">Knippen + wassen</span></div>
+      </div>
+      <div class="portfolio-item" style="background:linear-gradient(135deg,#2d2a0e,#4a451a)">
+        <span class="p-emoji">🌿</span>
+        <div class="p-overlay"><span class="p-label">Highlights</span></div>
+      </div>
+    </div>
+    <p class="portfolio-note">📲 Jouw echte Instagram-foto's komen hier automatisch — geen extra werk</p>
+    <div class="mini-cta" style="background:rgba(255,255,255,.05);border-color:rgba(201,168,76,.2)">
+      <p style="color:rgba(245,240,232,.75)"><strong style="color:var(--gold-light)">Jouw salon, jouw stijl.</strong> Ik koppel je Instagram automatisch.</p>
+      <a href="#cta">💬 Ik wil dit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LINK UITLEG -->
+<div class="link-explain">
+  <div class="container">
+    <span class="section-tag" style="color:var(--gold)">🔗 Jouw eigen booking link</span>
+    <h2 class="section-title" style="color:var(--cream);margin-bottom:.5rem">Na betaling krijg jij<br><em style="color:var(--gold);font-style:italic">jouw eigen link</em></h2>
+    <p style="font-size:.9rem;color:rgba(255,255,255,.45);margin-bottom:2rem;max-width:500px">Zodra alles is ingesteld, krijg jij een persoonlijke booking link. Die deel je met je klanten — en boekingen komen automatisch binnen.</p>
+    <div class="link-cards" style="grid-template-columns:1fr;max-width:520px">
+      <div class="lc klant">
+        <span class="lc-badge">✂️ Jouw persoonlijke booking link</span>
+        <h3>Jouw eigen pagina — voor jouw klanten</h3>
+        <p>Na setup krijg je een eigen link op jouw naam. Die zet je in je Instagram bio, stuur je mee in DM-replies en deel je via WhatsApp. Klanten klikken erop en boeken direct.</p>
+        <div class="link-pill">🔗 jouwnaam.boekdirect.nl</div>
+        <ul class="lc-steps">
+          <li>📸 Zet hem in je Instagram bio</li>
+          <li>🤖 Automatisch meegestuurd in elke DM-reply</li>
+          <li>🔔 Klant boekt → jij ziet het direct in je dashboard</li>
+          <li>💬 Ook te delen via WhatsApp en stories</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mini-cta" style="max-width:520px;margin-top:2rem">
+      <p><strong>Wil je jouw eigen link?</strong> Stuur me een bericht.</p>
+      <a href="#cta">💬 Start nu →</a>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <span class="section-tag">② Booking pagina</span>
+    <h2 class="section-title">Zo werkt het voor jouw klanten</h2>
+    <p class="section-desc">Geen app, geen account. Gewoon een link — boeking staat er in 30 seconden.</p>
+    <div class="steps-row">
+      <div class="step-box"><div class="step-num">1</div><strong>Klant klikt op link</strong><span>Via Instagram bio, DM of WhatsApp</span></div>
+      <div class="step-box active"><div class="step-num">2</div><strong>Kiest dienst, datum & tijd</strong><span>Zelf, direct, zonder vragen</span></div>
+      <div class="step-box"><div class="step-num">3</div><strong>Verschijnt in jouw dashboard</strong><span>Jij ziet het direct</span></div>
+    </div>
+    <div class="booking-grid">
+      <div class="booking-card">
+        <h3>✂️ Boek je afspraak</h3>
+        <p class="demo-note">👆 Werkend voorbeeld — geen account nodig · Binnen 5 seconden geboekt</p>
+        <div class="form-group">
+          <label>Je naam</label>
+          <input type="text" placeholder="Bijv. Lisa van den Berg" id="nameInput" oninput="validateField(this)">
+          <span class="field-error" id="nameErr">Vul je naam in</span>
+        </div>
+        <div class="form-group">
+          <label>Telefoonnummer</label>
+          <input type="tel" placeholder="Bijv. 06 12345678" id="phoneInput" oninput="validatePhone(this)">
+          <span class="field-error" id="phoneErr">Vul een geldig telefoonnummer in</span>
+        </div>
+        <div class="form-group">
+          <label>Dienst</label>
+          <select id="serviceInput" onchange="validateField(this)">
+            <option value="">Kies een dienst…</option>
+            <option>✂️ Knippen (€25)</option>
+            <option>💆 Knippen + wassen (€35)</option>
+            <option>🎨 Verven (€55)</option>
+            <option>🌈 Kleuren (€75)</option>
+            <option>🌿 Highlights (€90)</option>
+          </select>
+          <span class="field-error" id="serviceErr">Kies een dienst</span>
+        </div>
+        <div class="form-group">
+          <label>Datum</label>
+          <input type="date" id="dateInput" onchange="validateField(this)">
+          <span class="field-error" id="dateErr">Kies een datum</span>
+        </div>
+        <div class="form-group">
+          <label>Kies een tijd</label>
+          <div class="time-grid">
+            <button class="time-btn" onclick="selectTime(this,'09:00')">09:00</button>
+            <button class="time-btn" onclick="selectTime(this,'09:30')">09:30</button>
+            <button class="time-btn" onclick="selectTime(this,'10:00')">10:00</button>
+            <button class="time-btn" onclick="selectTime(this,'10:30')">10:30</button>
+            <button class="time-btn" onclick="selectTime(this,'11:00')">11:00</button>
+            <button class="time-btn" onclick="selectTime(this,'11:30')">11:30</button>
+            <button class="time-btn" onclick="selectTime(this,'12:00')">12:00</button>
+            <button class="time-btn" onclick="selectTime(this,'13:00')">13:00</button>
+            <button class="time-btn" onclick="selectTime(this,'13:30')">13:30</button>
+            <button class="time-btn" onclick="selectTime(this,'14:00')">14:00</button>
+            <button class="time-btn" onclick="selectTime(this,'14:30')">14:30</button>
+            <button class="time-btn" onclick="selectTime(this,'15:00')">15:00</button>
+            <button class="time-btn" onclick="selectTime(this,'15:30')">15:30</button>
+            <button class="time-btn" onclick="selectTime(this,'16:00')">16:00</button>
+            <button class="time-btn" onclick="selectTime(this,'16:30')">16:30</button>
+          </div>
+          <span class="field-error" id="timeErr" style="display:none">Kies een tijd</span>
+        </div>
+        <button class="btn-book" id="bookBtn" onclick="bookAppointment()">Afspraak aanvragen →</button>
+        <div id="confirmMsg" style="display:none"></div>
+      </div>
+      <div class="booking-right">
+        <h3>Waarom klanten dit fijn vinden</h3>
+        <div class="feature-item"><div class="feature-icon">⚡</div><div><strong>In 30 seconden geboekt</strong><span>Geen heen-en-weer DM'en meer.</span></div></div>
+        <div class="feature-item"><div class="feature-icon">📱</div><div><strong>Werkt perfect op telefoon</strong><span>Mobile-first, ook op oudere modellen.</span></div></div>
+        <div class="feature-item"><div class="feature-icon">🔔</div><div><strong>Automatische reminder</strong><span>Klant vergeet nooit meer de afspraak.</span></div></div>
+        <div class="feature-item"><div class="feature-icon">🌙</div><div><strong>Ook 's nachts bereikbaar</strong><span>Klanten boeken om 23:00 — jij slaapt.</span></div></div>
+      </div>
+    </div>
+    <div class="mini-cta"><p><strong>Wil je dit voor jouw salon?</strong> Ik zet het binnen 1 week live.</p><a href="#cta">💬 Stuur me een bericht →</a></div>
+  </div>
+</section>
+
+<!-- MOBILE PREVIEW -->
+<section id="mobile-preview">
+  <div class="container">
+    <span class="section-tag">📱 Mobile-first</span>
+    <h2 class="section-title">Werkt perfect op telefoon</h2>
+    <p class="section-desc">Precies zoals jouw klanten het zien — snel, clean, geen gedoe.</p>
+    <div class="phones-row">
+      <div class="mini-phone-wrap">
+        <div class="mini-label">Stap 1</div>
+        <div class="mini-phone"><div class="mini-screen"><div class="mini-title">✂️ Boek je afspraak</div><div class="mini-field">Je naam…</div><div class="mini-field gold">🎨 Verven (€55)</div><div class="mini-field filled">Vrijdag 21 maart</div></div></div>
+        <div class="mini-caption">Dienst kiezen</div>
+      </div>
+      <div class="mini-phone-wrap">
+        <div class="mini-label">Stap 2</div>
+        <div class="mini-phone"><div class="mini-screen"><div class="mini-title">Kies een tijd</div><div class="mini-tg"><div class="mini-t">09:00</div><div class="mini-t">09:30</div><div class="mini-t">10:00</div><div class="mini-t">10:30</div><div class="mini-t sel">11:00</div><div class="mini-t">11:30</div></div><div class="mini-btn">Boek →</div></div></div>
+        <div class="mini-caption">Tijd kiezen</div>
+      </div>
+      <div class="mini-phone-wrap">
+        <div class="mini-label">Stap 3 ✅</div>
+        <div class="mini-phone"><div class="mini-screen"><div class="mini-title">Bevestigd!</div><div class="mini-field filled">Lisa de Vries</div><div class="mini-field filled">🎨 Verven (€55)</div><div class="mini-field filled">Vr 21 mrt · 11:00</div><div class="mini-ok">✅ Bevestigd!<br>Reminder volgt. 🔔</div></div></div>
+        <div class="mini-caption">Bevestigd!</div>
+      </div>
+    </div>
+    <div class="mini-cta"><p><strong>Jouw klanten boeken zo.</strong> Klaar om dit in te stellen?</p><a href="#cta">👉 Ja, ik wil dit ook →</a></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="container">
+    <span class="section-tag">③ Kapper dashboard</span>
+    <h2 class="section-title">Dit is jouw overzicht —<br>alles op één plek</h2>
+    <p class="section-desc">Switch tussen jouw view en die van de klant — zie precies wat iedereen ziet.</p>
+    <div class="view-toggle">
+      <button class="view-btn vb-active" id="btn-barber" onclick="switchView('barber')">✂️ Kapper weergave</button>
+      <button class="view-btn vb-inactive" id="btn-client" onclick="switchView('client')">👤 Klant weergave</button>
+    </div>
+
+    <div id="view-barber">
+      <div class="dash-layout">
+        <div class="dash-card">
+          <div class="dash-note"><span style="font-size:1rem;flex-shrink:0">💡</span><p><strong>Dit dashboard krijg jij.</strong> Alle afspraken komen hier binnen. Bevestigen of verwijderen in één klik.</p></div>
+          <h3>📅 Afspraken <span>Vandaag & aankomend</span></h3>
+          <div id="appt1" class="appt-row"><div class="appt-av">👨</div><div class="appt-info"><strong>Jan Bakker</strong><span>Knippen · Donderdag 17 april · 14:00</span></div><div class="appt-btns"><button class="appt-btn confirm confirmed">✅</button><button class="appt-btn remove" onclick="removeAppt('appt1')">❌</button></div></div>
+          <div id="appt2" class="appt-row"><div class="appt-av">👩</div><div class="appt-info"><strong>Emma Smit</strong><span>Highlights · Donderdag 17 april · 15:30</span></div><div class="appt-btns"><button class="appt-btn confirm" onclick="confirmAppt('appt2',this)">✅</button><button class="appt-btn remove" onclick="removeAppt('appt2')">❌</button></div></div>
+          <div id="appt3" class="appt-row"><div class="appt-av">👩</div><div class="appt-info"><strong>Lisa de Vries</strong><span>Verven · Vrijdag 18 april · 11:00</span></div><div class="appt-btns"><button class="appt-btn confirm" onclick="confirmAppt('appt3',this)">✅</button><button class="appt-btn remove" onclick="removeAppt('appt3')">❌</button></div></div>
+          <div id="appt4" class="appt-row"><div class="appt-av">👨</div><div class="appt-info"><strong>Bas Jansen</strong><span>Knippen + wassen · Zaterdag 19 april · 10:00</span></div><div class="appt-btns"><button class="appt-btn confirm" onclick="confirmAppt('appt4',this)">✅</button><button class="appt-btn remove" onclick="removeAppt('appt4')">❌</button></div></div>
+          <div id="appt5" class="appt-row"><div class="appt-av">👩</div><div class="appt-info"><strong>Roos van Dam</strong><span>Kleuren · Maandag 21 april · 09:30</span></div><div class="appt-btns"><button class="appt-btn confirm" onclick="confirmAppt('appt5',this)">✅</button><button class="appt-btn remove" onclick="removeAppt('appt5')">❌</button></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="dash-card">
+            <h3 style="margin-bottom:.9rem">📊 Statistieken</h3>
+            <div class="stat-grid">
+              <div class="stat-box"><div class="sl">Vandaag</div><div class="sn">5</div><div class="ss">↑ afspraken</div></div>
+              <div class="stat-box"><div class="sl">Deze week</div><div class="sn">18</div><div class="ss">↑ +3 vs vorige week</div></div>
+              <div class="stat-box"><div class="sl">No-shows</div><div class="sn">0</div><div class="ss" style="color:var(--green)">✓ Reminders werken</div></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3 style="margin-bottom:.8rem">🔔 Reminders</h3>
+            <div class="rem-list">
+              <div class="rem-item">📩 Jan · ✓ <span style="color:var(--green);font-weight:600">bezorgd</span></div>
+              <div class="rem-item">📩 Emma · gepland donderdag</div>
+              <div class="rem-item">📩 Lisa · morgen om <strong>11:00</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-client" style="display:none">
+      <div class="client-card">
+        <div class="client-header"><div class="ci">✂️</div><h3>Salon Roos</h3><p>Boek hier je afspraak — klaar in 30 seconden</p></div>
+        <div class="form-group"><label>Je naam</label><input type="text" placeholder="Bijv. Lisa van den Berg"></div>
+        <div class="form-group"><label>Dienst</label><select><option value="">Kies een dienst…</option><option>✂️ Knippen (€25)</option><option>💆 Knippen + wassen (€35)</option><option>🎨 Verven (€55)</option><option>🌈 Kleuren (€75)</option><option>🌿 Highlights (€90)</option></select></div>
+        <div class="form-group"><label>Datum</label><input type="date" id="clientDate"></div>
+        <div class="form-group"><label>Kies een tijd</label>
+          <div class="time-grid">
+            <button class="time-btn" onclick="selectClientTime(this)">09:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">09:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">10:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">10:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">11:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">11:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">12:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">13:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">13:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">14:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">14:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">15:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">15:30</button>
+            <button class="time-btn" onclick="selectClientTime(this)">16:00</button>
+            <button class="time-btn" onclick="selectClientTime(this)">16:30</button>
+          </div>
+        </div>
+        <button class="btn-book" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Boek afspraak →</button>
+        <div class="confirm-msg" style="display:none">✅ <strong>Afspraak bevestigd!</strong><br>Je krijgt een reminder de dag ervoor. 🔔</div>
+        <p style="text-align:center;font-size:.7rem;color:var(--muted);margin-top:.9rem">🔒 Veilig · Powered by BoekDirect</p>
+      </div>
+      <p style="margin-top:.9rem;font-size:.82rem;color:var(--muted)">👆 Dit zien <strong>jouw klanten</strong> — simpel, geen dashboard, gewoon boeken.</p>
+    </div>
+
+    <div class="mini-cta"><p><strong>Dit overzicht wil je hebben.</strong> Geen post-its, geen chaos.</p><a href="#cta">💬 Wil je dit ook? →</a></div>
+  </div>
+</section>
+
+<!-- AUTOMATIONS -->
+<section id="automations">
+  <div class="container">
+    <span class="section-tag">④ Automatisering</span>
+    <h2 class="section-title">Jij knip —<br><em style="color:var(--gold);font-style:italic">wij sturen</em></h2>
+    <p class="section-desc">Stel je eigen DM-antwoord en reminder in. Zo ziet jouw klant het straks echt.</p>
+
+    <div class="auto-grid">
+
+      <!-- DM BUILDER -->
+      <div class="auto-card">
+        <div class="auto-tag">🤖 Stel je auto-reply in</div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Jouw salonnaam</label>
+          <input id="salonName" type="text" placeholder="Bijv. Salon Roos" value="Salon Roos" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none" oninput="updatePreview()">
+        </div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Jouw booking link</label>
+          <input id="bookingLink" type="text" placeholder="jouwsalon.boekdirect.nl" value="salon-roos.boekdirect.nl" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none" oninput="updatePreview()">
+        </div>
+        <div style="margin-bottom:1.1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Extra tekst (optioneel)</label>
+          <textarea id="extraText" placeholder="Bijv. Kijk voor openingstijden op mijn Instagram!" rows="2" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;resize:vertical" oninput="updatePreview()"></textarea>
+        </div>
+        <div style="background:#0f0f0f;border-radius:12px;padding:1rem;border:1px solid #2a2a2a">
+          <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem">👁 Preview — zo ziet de klant het</div>
+          <div class="chat-msg left" style="font-size:.78rem">Hey, kan ik zaterdag komen voor knippen?</div>
+          <div class="chat-msg right" id="dmPreview" style="font-size:.78rem">Hey! Bedankt voor je bericht 🙌<br><br>Boek hier direct je afspraak:<br><span style="text-decoration:underline;font-weight:700;color:#5a3e00">→ salon-roos.boekdirect.nl</span></div>
+          <div class="chat-msg left" style="font-size:.78rem">Top, ik heb geboekt! 😊</div>
+        </div>
+      </div>
+
+      <!-- REMINDER BUILDER -->
+      <div class="auto-card">
+        <div class="auto-tag">⏰ Stel je reminder in</div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Adres salon</label>
+          <input id="salonAddress" type="text" placeholder="Bijv. Dorpstraat 12, Rotterdam" value="Dorpstraat 12, Rotterdam" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none" oninput="updateReminder()">
+        </div>
+        <div style="margin-bottom:1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Wanneer sturen?</label>
+          <select id="reminderTime" onchange="updateReminder()" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;appearance:none">
+            <option value="1 uur">1 uur van tevoren</option>
+            <option value="2 uur">2 uur van tevoren</option>
+            <option value="1 dag" selected>1 dag van tevoren</option>
+            <option value="2 dagen">2 dagen van tevoren</option>
+          </select>
+        </div>
+        <div style="margin-bottom:1.1rem">
+          <label style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.35rem">Extra slotbericht</label>
+          <input id="reminderExtra" type="text" placeholder="Bijv. Neem je pas mee!" style="width:100%;padding:.6rem .85rem;border-radius:8px;border:1.5px solid #333;background:#1e1e1e;color:white;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none" oninput="updateReminder()">
+        </div>
+        <div style="background:#0f0f0f;border-radius:12px;padding:1rem;border:1px solid #2a2a2a">
+          <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem">👁 Preview — zo ziet de klant het</div>
+          <div class="chat-msg green-msg" id="reminderPreview" style="font-size:.78rem">🔔 <strong>Reminder Salon Roos</strong><br><br>Je afspraak is <strong>morgen om 14:00</strong>.<br>Adres: Dorpstraat 12, Rotterdam<br><br>Kan je niet? Reageer even!</div>
+          <div class="chat-msg right" style="font-size:.78rem">Ik zal er zijn! 👍</div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-cta"><p><strong>Automatisch antwoorden op DM's</strong> — nooit meer handmatig typen.</p><a href="#cta">🚀 Laat me dit instellen →</a></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <span class="section-tag">⑤ Probleem vs oplossing</span>
+    <h2 class="section-title">Dit is het verschil</h2>
+    <p class="section-desc">Elke dag DM's beantwoorden kost je uren. Dat stopt met BoekDirect.</p>
+    <div class="compare-grid">
+      <div class="compare-card bad">
+        <div class="compare-header"><div class="compare-icon red">😩</div><h4>Zonder BoekDirect</h4></div>
+        <ul class="compare-list">
+          <li><span>❌</span><span>Klanten DM'en dagelijks om tijden te vragen</span></li>
+          <li><span>❌</span><span>Jij bent de hele dag aan het plannen</span></li>
+          <li><span>❌</span><span>Klant vergeet afspraak — no-show</span></li>
+          <li><span>❌</span><span>Klanten weg als je niet snel reageert</span></li>
+          <li><span>❌</span><span>Overzicht via WhatsApp en post-its</span></li>
+        </ul>
+      </div>
+      <div class="vs-col"><div class="vs-circle">VS</div></div>
+      <div class="compare-card good">
+        <div class="compare-header"><div class="compare-icon grn">🚀</div><h4>Met BoekDirect</h4></div>
+        <ul class="compare-list">
+          <li><span>✅</span><span>Klant boekt zelf via jouw link — ook 's nachts</span></li>
+          <li><span>✅</span><span>Alle afspraken netjes in je dashboard</span></li>
+          <li><span>✅</span><span>Automatische reminder = geen no-shows</span></li>
+          <li><span>✅</span><span>Auto-reply stuurt klant naar boeklink</span></li>
+          <li><span>✅</span><span>Alles op één plek, altijd bijgewerkt</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mini-cta"><p><strong>Klaar met de chaos?</strong> Stuur me een bericht en ik zet jouw salon live.</p><a href="#cta">💬 Ja, ik wil dit! →</a></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS TIMELINE -->
+<section id="howitworks" style="background:var(--black);color:var(--cream);min-height:auto;padding:3.5rem 1.5rem">
+  <div class="container">
+    <span class="section-tag">🗓 Van start tot live</span>
+    <h2 class="section-title" style="color:var(--cream)">In 5 stappen live —<br><em style="color:var(--gold);font-style:italic">binnen 1 week</em></h2>
+    <div style="display:flex;flex-direction:column;gap:0;max-width:600px;margin-top:2rem">
+      <div class="timeline-step"><div class="ts-dot">1</div><div class="ts-body"><strong>Jij stuurt me een bericht</strong><p>Via WhatsApp of mail. Vertel me je salonnaam en diensten.</p></div></div>
+      <div class="timeline-step"><div class="ts-dot">2</div><div class="ts-body"><strong>Ik zet alles op</strong><p>Jouw booking pagina, dashboard en automations. Jij doet niks.</p></div></div>
+      <div class="timeline-step"><div class="ts-dot">3</div><div class="ts-body"><strong>Jij krijgt je persoonlijke link</strong><p>Bijv. jouwnaam.boekdirect.nl — klaar om te delen.</p></div></div>
+      <div class="timeline-step"><div class="ts-dot">4</div><div class="ts-body"><strong>Zet de link in je Instagram bio</strong><p>En in je DM-antwoord. Klanten boeken automatisch.</p></div></div>
+      <div class="timeline-step" style="border-left:2px solid transparent"><div class="ts-dot" style="background:var(--gold);color:var(--black)">5</div><div class="ts-body"><strong>Jij ziet afspraken binnenkomen 🎉</strong><p>Dashboard, reminders, alles draait — jij knip gewoon.</p></div></div>
+    </div>
+    <div class="mini-cta" style="margin-top:2.5rem"><p><strong>Wil je dit binnen 1 week live?</strong> Stuur me een bericht.</p><a href="#cta">💬 Start nu →</a></div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section id="calculator" style="background:var(--warm);min-height:auto;padding:3.5rem 1.5rem">
+  <div class="container">
+    <span class="section-tag">🧮 Rekenmachine</span>
+    <h2 class="section-title">Hoeveel verdien jij terug?</h2>
+    <p class="section-desc">Schuif de sliders en zie wat dit jou oplevert.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:760px" class="calc-grid">
+      <div style="background:var(--card);border-radius:18px;padding:1.8rem;border:1px solid var(--border)">
+        <div class="calc-row">
+          <label>Klanten per week <strong id="clientsVal">8</strong></label>
+          <input id="slClients" type="range" min="2" max="30" value="8" oninput="document.getElementById('clientsVal').textContent=this.value;calcROI()" class="slider">
+        </div>
+        <div class="calc-row">
+          <label>Gem. prijs per dienst <strong id="priceVal">€40</strong></label>
+          <input id="slPrice" type="range" min="15" max="120" value="40" step="5" oninput="document.getElementById('priceVal').textContent='€'+this.value;calcROI()" class="slider">
+        </div>
+        <div class="calc-row">
+          <label>No-shows per maand <strong id="noshowVal">2</strong></label>
+          <input id="slNoshows" type="range" min="0" max="10" value="2" oninput="document.getElementById('noshowVal').textContent=this.value;calcROI()" class="slider">
+        </div>
+        <div class="calc-row">
+          <label>Uur per week kwijt aan DM's <strong id="timeVal">4u</strong></label>
+          <input id="slHours" type="range" min="1" max="15" value="4" oninput="document.getElementById('timeVal').textContent=this.value+'u';calcROI()" class="slider">
+        </div>
+      </div>
+      <div style="background:var(--black);border-radius:18px;padding:1.8rem;color:var(--cream);display:flex;flex-direction:column;gap:1rem;justify-content:center">
+        <div style="text-align:center">
+          <div style="font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Bespaard per maand</div>
+          <div id="roiSaved" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1">€320</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.2rem">aan verloren no-show omzet</div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:1rem;text-align:center">
+          <div style="font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Teruggewonnen tijd</div>
+          <div id="roiTime" style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--green-light);line-height:1">16u</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.2rem">per maand vrij</div>
+        </div>
+        <div style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:.75rem 1rem;text-align:center">
+          <div style="font-size:.8rem;color:var(--gold-light);font-weight:600">Kosten BoekDirect: <strong>€50/mnd</strong></div>
+          <div id="roiNet" style="font-size:.82rem;color:rgba(255,255,255,.6);margin-top:.2rem">Netto winst: <strong style="color:var(--gold-light)">€270/mnd</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-cta" style="max-width:760px"><p><strong>Elke maand meer verdienen?</strong> Ik zet het binnen 1 week op.</p><a href="#cta">💬 Ja, ik doe mee →</a></div>
+  </div>
+</section>
+
+<!-- PROOF NUMBERS -->
+<section style="background:var(--warm);min-height:auto;padding:3rem 1.5rem">
+  <div class="container">
+    <span class="section-tag">📊 De cijfers</span>
+    <h2 class="section-title" style="margin-bottom:1.8rem">Wat kappers<br>gemiddeld ervaren</h2>
+    <div class="proof-numbers">
+      <div class="pn-box">
+        <span class="pn-num">+12</span>
+        <span class="pn-label">extra afspraken<br>in week 1</span>
+      </div>
+      <div class="pn-box">
+        <span class="pn-num">0</span>
+        <span class="pn-label">no-shows dankzij<br>automatische reminders</span>
+      </div>
+      <div class="pn-box">
+        <span class="pn-num">5u</span>
+        <span class="pn-label">per week bespaard<br>aan DM's beantwoorden</span>
+      </div>
+      <div class="pn-box">
+        <span class="pn-num">30s</span>
+        <span class="pn-label">gemiddelde boektijd<br>voor een klant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section id="objections">
+  <div class="container">
+    <span class="section-tag">🧠 Wat kappers dachten voor ze ja zeiden</span>
+    <h2 class="section-title">Herken jij dit?</h2>
+    <p class="section-desc">Dit zijn de twijfels die kappers hadden — en waarom ze toch ja zeiden.</p>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-q">Ik ben niet technisch, ik snap dit niet</div>
+        <div class="obj-a">Dat hoeft ook niet. <strong>Jij doet letterlijk niks technisch.</strong> Ik stel alles in, jij krijgt een link. Klaar. Geen apps installeren, geen instellingen aanpassen.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Mijn klanten zijn gewend aan WhatsApp</div>
+        <div class="obj-a"><strong>De link werkt gewoon via WhatsApp.</strong> Klant krijgt een bericht met de link, klikt erop, boekt in 30 seconden. Niks verandert voor hen — behalve dat het sneller gaat.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">€50 per maand is veel voor mij</div>
+        <div class="obj-a">Reken mee: gemiddeld <strong>2 no-shows per maand × €40 = €80 verlies.</strong> BoekDirect kost €50 en stopt die no-shows. Je verdient het elke maand terug.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Ik heb al een agenda app</div>
+        <div class="obj-a">Die app antwoordt geen DM's. <strong>De kracht zit in de auto-reply</strong> — klant stuurt DM → krijgt direct jouw boeklink → boekt zelf. Geen enkel agenda-systeem doet dat.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Wat als ik het wil stoppen?</div>
+        <div class="obj-a"><strong>Opzegbaar per maand.</strong> Geen contract, geen boetes, geen gedoe. Stuur een bericht en het stopt. Zo simpel is het.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">Werkt dit echt voor kleine salons?</div>
+        <div class="obj-a"><strong>Juist voor kleine salons.</strong> Je hebt geen assistent, geen receptie. Dit is je digitale assistent voor €50/mnd. Elke solo-kapper die DM's krijgt, heeft hier baat bij.</div>
+      </div>
+    </div>
+    <div class="mini-cta" style="max-width:900px;margin-top:2rem"><p><strong>Twijfel weg?</strong> Stuur me een bericht — ik beantwoord alles persoonlijk.</p><a href="#cta">💬 Ik wil dit proberen →</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <span class="section-tag">❓ Vragen</span>
+    <h2 class="section-title">Veelgestelde vragen</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Werkt dit ook via Instagram DM? <span>▾</span></button><div class="faq-a">Ja! Bij elke DM gaat automatisch een reply met jouw boeklink. Klant klikt, kiest tijd — jij ziet het in je dashboard. Geen app nodig.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Kan ik meerdere diensten en tijden aanbieden? <span>▾</span></button><div class="faq-a">Absoluut. Jij bepaalt de diensten (knippen, verven, highlights etc.) en tijdsloten. Je geeft me eenmalig de lijst — ik zet het op.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Hoeveel kost het precies? <span>▾</span></button><div class="faq-a"><strong>€100 eenmalig</strong> voor setup en eigen booking pagina. Daarna <strong>€50/mnd</strong> voor dashboard, reminders, updates en support. Opzegbaar per maand — geen contract.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Hoe snel is het live? <span>▾</span></button><div class="faq-a">Binnen <strong>5–7 werkdagen</strong>. Jij stuurt salonnaam, diensten en tijden — ik zet alles op en stuur je de link.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Ik ben niet technisch — kan ik dit gewoon gebruiken? <span>▾</span></button><div class="faq-a">Ja, absoluut. Jij doet niks technisch. Ik stel alles in. Jij krijgt een link die je deelt — klaar.</div></div>
+    </div>
+    <div class="mini-cta" style="max-width:660px"><p><strong>Nog vragen?</strong> Ik beantwoord ze persoonlijk.</p><a href="#cta">💬 Stel je vraag →</a></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <span class="section-tag">⑥ Prijzen</span>
+    <h2 class="section-title">Simpele & eerlijke prijzen</h2>
+    <p class="section-desc">Geen verborgen kosten. Alles inbegrepen. Opzegbaar per maand.</p>
+    <div class="pricing-wrap">
+      <div class="price-card">
+        <div class="price-label">Eenmalig</div>
+        <div class="price-amount">€100</div>
+        <div class="price-period">setup — eenmalig</div>
+        <ul class="price-features"><li>Eigen booking pagina</li><li>Design op maat</li><li>Jouw diensten & tijden</li><li>Volledig geïnstalleerd</li></ul>
+        <button class="btn-price" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Start hier</button>
+      </div>
+      <div class="price-card star">
+        <div class="price-badge">Populairste keuze</div>
+        <div class="price-label">Maandelijks</div>
+        <div class="price-amount">€50</div>
+        <div class="price-period">per maand · opzegbaar</div>
+        <ul class="price-features"><li>Boekingsdashboard inbegrepen</li><li>Automatische reminders</li><li>Auto-reply Instagram DM</li><li>Updates & support</li></ul>
+        <button class="btn-price" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Start nu →</button>
+      </div>
+    </div>
+    <div class="price-table">
+      <table>
+        <thead><tr><th>Wat je krijgt</th><th>Setup</th><th>Maandelijks</th></tr></thead>
+        <tbody>
+          <tr><td>Eigen booking pagina + design</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Boekingsdashboard</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Automatische reminders</td><td style="color:var(--muted);font-size:.76rem">+€10/mnd</td><td style="color:var(--green);font-weight:600">✓ inbegrepen</td></tr>
+          <tr><td>Auto-reply Instagram DM</td><td style="color:var(--muted)">—</td><td style="color:var(--green);font-weight:600">✓ inbegrepen</td></tr>
+          <tr><td>Updates & support</td><td style="color:var(--muted)">—</td><td style="color:var(--green);font-weight:600">✓ inbegrepen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:1.1rem">💡 Bij 1 extra klant per maand heb je het al terugverdiend.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="urgency-bar">
+      <div class="ui">⚡</div>
+      <p><strong>Nog 2 plekken vrij deze maand.</strong> Ik werk met max 5 salons tegelijk zodat ik iedereen goed help.</p>
+      <span class="spots">2 plekken over</span>
+    </div>
+    <div class="free-banner">
+      <div class="fb-icon">🎁</div>
+      <p><strong>Eerste maand gratis.</strong> Stuur me vandaag een bericht en ik stel alles gratis in — je betaalt pas vanaf maand 2. <strong>Geen risico, geen verplichting.</strong></p>
+      <span class="fb-badge">Tijdelijk aanbod</span>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap" style="margin:0 auto 2.5rem">
+      <div class="countdown-label">⏰ Aanbieding verloopt over</div>
+      <div class="countdown-nums">
+        <div class="cd-block"><span class="cn" id="cdH">23</span><span class="cl">uur</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cn" id="cdM">47</span><span class="cl">min</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cn" id="cdS">12</span><span class="cl">sec</span></div>
+      </div>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.35)">Daarna gaat de prijs terug naar normaal</p>
+    </div>
+    <span class="section-tag">⑦ Aan de slag</span>
+    <h2 class="section-title">Laat me jouw salon<br><em style="color:var(--gold);font-style:italic">binnen 1 week instellen</em></h2>
+    <p class="section-desc">Geen technische kennis nodig. Jij stuurt me je salonnaam en diensten — ik regel de rest.</p>
+    <a href="https://wa.me/31618314658?text=Hey!%20Ik%20wil%20graag%20BoekDirect%20voor%20mijn%20salon%20%F0%9F%92%87" class="cta-big" target="_blank">💬 Klik hier — laat me jouw salon instellen</a>
+    <p style="font-size:.8rem;color:rgba(245,240,232,.35);margin-top:.5rem">Via WhatsApp · Binnen 24 uur reactie · Geen verplichtingen</p>
+    <div class="cta-contacts">
+      <a href="https://wa.me/31618314658" class="cta-contact-btn" target="_blank">📱 WhatsApp: +31 6 18 31 46 58</a>
+      <a href="mailto:dm2book.demo@outlook.com" class="cta-contact-btn">✉️ dm2book.demo@outlook.com</a>
+    </div>
+    <div class="cta-gs">
+      <span class="cta-g">✅ Binnen 1 week live</span>
+      <span class="cta-g">✅ Geen technische kennis nodig</span>
+      <span class="cta-g">✅ Gratis aanpassing eerste maand</span>
+      <span class="cta-g">✅ Opzegbaar per maand</span>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 BoekDirect — Demo pagina · Gemaakt voor kapperssalons</footer>
+
+<script>
+// ── URL PARAMETER: ?salon=KapperNoord personaliseert de pagina ──
+(function(){
+  const p = new URLSearchParams(window.location.search).get('salon');
+  if(!p) return;
+  const n = decodeURIComponent(p).replace(/\+/g,' ');
+  const banner = document.querySelector('.demo-banner');
+  if(banner) banner.innerHTML = '🎯 Demo speciaal gemaakt voor <strong>'+n+'</strong> · Volledig werkend';
+  const badge = document.querySelector('.hero-badge');
+  if(badge) badge.innerHTML = '✦ Speciaal voor '+n+' — zo ziet jouw tool eruit';
+  const bookTitle = document.querySelector('.booking-card h3');
+  if(bookTitle) bookTitle.innerHTML = '✂️ Boek bij '+n;
+  const clientH3 = document.querySelector('.client-header h3');
+  if(clientH3) clientH3.textContent = n;
+  const salonInput = document.getElementById('salonName');
+  if(salonInput){ salonInput.value = n; }
+  document.title = 'BoekDirect – Demo voor '+n;
+})();
+
+// ── COUNTDOWN TIMER ──
+(function(){
+  var endTime = sessionStorage.getItem('cdEnd');
+  if(!endTime){ endTime = Date.now() + (23*3600+47*60+12)*1000; sessionStorage.setItem('cdEnd',endTime); }
+  function tick(){
+    var diff = Math.max(0, endTime - Date.now());
+    var h = Math.floor(diff/3600000);
+    var m = Math.floor((diff%3600000)/60000);
+    var s = Math.floor((diff%60000)/1000);
+    function pad(n){ return String(n).padStart(2,'0'); }
+    var elH=document.getElementById('cdH'),elM=document.getElementById('cdM'),elS=document.getElementById('cdS');
+    if(elH) elH.textContent=pad(h);
+    if(elM) elM.textContent=pad(m);
+    if(elS) elS.textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+// ── VISITOR COUNTER ──
+var vNames=['3 kappers','4 kappers','5 kappers','3 kappers','6 kappers','4 kappers'];
+var vi=0;
+setInterval(function(){
+  vi=(vi+1)%vNames.length;
+  var el=document.getElementById('visitorCount');
+  if(el) el.textContent=vNames[vi];
+},4800);
+
+// ── AUTOMATIONS LIVE PREVIEW ──
+function updatePreview(){
+  var name=(document.getElementById('salonName')||{value:'Jouw Salon'}).value||'Jouw Salon';
+  var link=(document.getElementById('bookingLink')||{value:'jouwnaam.boekdirect.nl'}).value||'jouwnaam.boekdirect.nl';
+  var extra=(document.getElementById('extraText')||{value:''}).value;
+  var el=document.getElementById('dmPreview');
+  if(!el) return;
+  el.innerHTML='Hey! Bedankt voor je bericht \uD83D\uDE4C<br><br>Boek hier direct je afspraak:<br><span style="text-decoration:underline;font-weight:700;color:#5a3e00">\u2192 '+link+'</span>'+(extra?'<br><br>'+extra:'');
+}
+function updateReminder(){
+  var name=(document.getElementById('salonName')||{value:'Jouw Salon'}).value||'Jouw Salon';
+  var addr=(document.getElementById('salonAddress')||{value:'Jouw adres'}).value||'Jouw adres';
+  var timing=(document.getElementById('reminderTime')||{value:'1 dag'}).value;
+  var extra=(document.getElementById('reminderExtra')||{value:''}).value;
+  var when=timing==='1 dag'?'morgen om 14:00':timing==='2 uur'?'over 2 uur':timing==='2 dagen'?'overmorgen':'over 1 uur';
+  var el=document.getElementById('reminderPreview');
+  if(!el) return;
+  el.innerHTML='\uD83D\uDD14 <strong>Reminder '+name+'</strong><br><br>Je afspraak is <strong>'+when+' om 14:00</strong>.<br>Adres: '+addr+'<br><br>'+(extra?extra+'<br><br>':'')+'Kan je niet? Reageer even!';
+}
+
+// ── ROI CALCULATOR ──
+function calcROI(){
+  var ns=document.getElementById('slNoshows');
+  var pr=document.getElementById('slPrice');
+  var hr=document.getElementById('slHours');
+  if(!ns||!pr||!hr) return;
+  var saved=parseInt(ns.value)*parseInt(pr.value)*4;
+  var timeMonth=parseInt(hr.value)*4;
+  var net=Math.max(0,saved-50);
+  var rS=document.getElementById('roiSaved');
+  var rT=document.getElementById('roiTime');
+  var rN=document.getElementById('roiNet');
+  if(rS) rS.textContent='\u20AC'+saved;
+  if(rT) rT.textContent=timeMonth+'u';
+  if(rN) rN.innerHTML='Netto winst: <strong style="color:var(--gold-light)">\u20AC'+net+'/mnd</strong>';
+}
+
+// ── THEME SWITCHER — past HELE site aan via CSS variabelen ──
+var themes = {
+  classic: {'--black':'#0a0a0a','--cream':'#f5f0e8','--warm':'#ede6da','--gold':'#c9a84c','--gold-light':'#e8c97a','--text':'#1a1a1a','--muted':'#6b6b6b','--card':'#ffffff','--border':'#e0d8cc','--green':'#2d6a4f','--green-light':'#52b788',barBg:'rgba(245,240,232,.98)',pillActive:'#0a0a0a',pillActiveText:'#f5f0e8'},
+  dark:    {'--black':'#000000','--cream':'#f0f0f0','--warm':'#e0e0e0','--gold':'#ffffff','--gold-light':'#cccccc','--text':'#111111','--muted':'#777777','--card':'#ffffff','--border':'#dddddd','--green':'#2d6a4f','--green-light':'#52b788',barBg:'rgba(240,240,240,.98)',pillActive:'#111',pillActiveText:'#fff'},
+  urban:   {'--black':'#0f1923','--cream':'#e8f4ff','--warm':'#d0e8f5','--gold':'#00c2ff','--gold-light':'#66d9ff','--text':'#0f1923','--muted':'#4a6b80','--card':'#ffffff','--border':'#b3d9ef','--green':'#006080','--green-light':'#00a8d0',barBg:'rgba(232,244,255,.98)',pillActive:'#0f1923',pillActiveText:'#00c2ff'},
+  rose:    {'--black':'#4a0020','--cream':'#fff0f5','--warm':'#fce4ec','--gold':'#e91e63','--gold-light':'#f06292','--text':'#3a0018','--muted':'#a0607a','--card':'#ffffff','--border':'#f8bbd0','--green':'#880e4f','--green-light':'#e91e63',barBg:'rgba(255,240,245,.98)',pillActive:'#4a0020',pillActiveText:'#fff'},
+  forest:  {'--black':'#1b4332','--cream':'#e8f5ee','--warm':'#d4eddf','--gold':'#52b788','--gold-light':'#95d5b2','--text':'#1b4332','--muted':'#4a7c62','--card':'#ffffff','--border':'#b7e4c7','--green':'#1b4332','--green-light':'#52b788',barBg:'rgba(232,245,238,.98)',pillActive:'#1b4332',pillActiveText:'#95d5b2'}
+};
+
+// 20 extra kleurencombinaties
+var combos = [
+  {name:'Midnight Purple',   c1:'#1a0533',c2:'#9b59b6',bg:'#f5f0ff',warm:'#ece0fa',card:'#fff',border:'#d8c8f0',text:'#1a0533',muted:'#7a5a99',gold:'#9b59b6',goldl:'#c39bd3'},
+  {name:'Sunset Orange',     c1:'#7a1e00',c2:'#ff6b35',bg:'#fff5f0',warm:'#ffe8d9',card:'#fff',border:'#ffd0b8',text:'#3d0f00',muted:'#a05030',gold:'#ff6b35',goldl:'#ffaa80'},
+  {name:'Neon Barber',       c1:'#0d0d0d',c2:'#39ff14',bg:'#111111',warm:'#181818',card:'#1e1e1e',border:'#2a2a2a',text:'#ffffff',muted:'#888888',gold:'#39ff14',goldl:'#80ff60'},
+  {name:'Royal Burgundy',    c1:'#4a0e2a',c2:'#c0392b',bg:'#fff5f5',warm:'#fde8e8',card:'#fff',border:'#f5c0c0',text:'#2d0818',muted:'#8a4050',gold:'#c0392b',goldl:'#e07070'},
+  {name:'Ocean Teal',        c1:'#003d4d',c2:'#00b4cc',bg:'#e8f8fb',warm:'#cceff5',card:'#fff',border:'#a0dce8',text:'#003040',muted:'#3a7080',gold:'#00b4cc',goldl:'#66d4e8'},
+  {name:'Champagne',         c1:'#3d2b1f',c2:'#d4af37',bg:'#faf6ee',warm:'#f0e8d0',card:'#fff',border:'#e0d0a8',text:'#2a1a0e',muted:'#8a7050',gold:'#d4af37',goldl:'#e8cc70'},
+  {name:'Slate & Copper',    c1:'#1c2b3a',c2:'#b87333',bg:'#f0f4f8',warm:'#e0e8f0',card:'#fff',border:'#c8d4e0',text:'#1c2b3a',muted:'#607080',gold:'#b87333',goldl:'#d4a060'},
+  {name:'Hot Pink Glam',     c1:'#1a001a',c2:'#ff1493',bg:'#fff0f8',warm:'#ffd0ec',card:'#fff',border:'#ffb0dc',text:'#1a001a',muted:'#993366',gold:'#ff1493',goldl:'#ff70c0'},
+  {name:'Sand & Mocha',      c1:'#2c1810',c2:'#a0785a',bg:'#faf5ef',warm:'#f0e8dc',card:'#fff',border:'#e0cdb8',text:'#2c1810',muted:'#806040',gold:'#a0785a',goldl:'#c8a888'},
+  {name:'Platinum Luxe',     c1:'#1a1a2e',c2:'#b8b8d0',bg:'#f8f8fa',warm:'#eeeeee',card:'#fff',border:'#d8d8e0',text:'#1a1a2e',muted:'#606070',gold:'#b8b8d0',goldl:'#d0d0e8'},
+  {name:'Electric Violet',   c1:'#0d0020',c2:'#7c3aed',bg:'#f3f0ff',warm:'#e4d8ff',card:'#fff',border:'#c4b0f0',text:'#0d0020',muted:'#504080',gold:'#7c3aed',goldl:'#a880f8'},
+  {name:'Terracotta',        c1:'#3d1a0a',c2:'#c84b2b',bg:'#fff4ee',warm:'#f5e0d0',card:'#fff',border:'#e8c8b0',text:'#2d1005',muted:'#905040',gold:'#c84b2b',goldl:'#e08060'},
+  {name:'Ice & Steel',       c1:'#1a2030',c2:'#4fc3f7',bg:'#f0f8ff',warm:'#ddeffa',card:'#fff',border:'#b8dcf0',text:'#1a2030',muted:'#406080',gold:'#4fc3f7',goldl:'#90d8f8'},
+  {name:'Olive & Bronze',    c1:'#1e2a0a',c2:'#a08030',bg:'#f5f4ec',warm:'#ece8d0',card:'#fff',border:'#d8d0a8',text:'#1e2a0a',muted:'#5a6030',gold:'#a08030',goldl:'#c8a860'},
+  {name:'Cherry Blossom',    c1:'#3d0020',c2:'#e8789a',bg:'#fff5f8',warm:'#ffe0ec',card:'#fff',border:'#f0c0d0',text:'#2a0015',muted:'#a06080',gold:'#e8789a',goldl:'#f0a8c0'},
+  {name:'Midnight Blue',     c1:'#000428',c2:'#004e92',bg:'#e8eef8',warm:'#d0dcf0',card:'#fff',border:'#b0c8e8',text:'#000428',muted:'#305070',gold:'#004e92',goldl:'#4080c0'},
+  {name:'Lava & Ash',        c1:'#1a0000',c2:'#ff4500',bg:'#fff3f0',warm:'#ffe0d0',card:'#fff',border:'#f0c0a8',text:'#1a0000',muted:'#803020',gold:'#ff4500',goldl:'#ff8050'},
+  {name:'Nordic Pine',       c1:'#0f2318',c2:'#228b22',bg:'#edf5ec',warm:'#d5e8d4',card:'#fff',border:'#b8d8b8',text:'#0f2318',muted:'#3a6040',gold:'#228b22',goldl:'#60b060'},
+  {name:'Cognac & Cream',    c1:'#2a1400',c2:'#8b4513',bg:'#faf3ec',warm:'#f0e0cc',card:'#fff',border:'#e0c8a8',text:'#2a1400',muted:'#705030',gold:'#8b4513',goldl:'#c07840'},
+  {name:'Lavender Dream',    c1:'#1a0d2e',c2:'#8b5cf6',bg:'#f5f0ff',warm:'#ebe0ff',card:'#fff',border:'#d0b8f8',text:'#1a0d2e',muted:'#604090',gold:'#8b5cf6',goldl:'#b090f8'}
+];
+
+function buildComboList(){
+  var list = document.getElementById('comboList');
+  if(!list) return;
+  if(list.querySelectorAll('button').length > 0) return; // already built
+  combos.forEach(function(c){
+    var btn = document.createElement('button');
+    btn.style.cssText = 'display:flex;align-items:center;gap:.6rem;width:100%;padding:.45rem .6rem;border:none;background:transparent;cursor:pointer;border-radius:8px;font-family:"DM Sans",sans-serif;font-size:.78rem;font-weight:600;color:#1a1a1a;text-align:left;transition:background .15s';
+    btn.onmouseover = function(){ this.style.background='#f5f0e8'; };
+    btn.onmouseout  = function(){ this.style.background='transparent'; };
+    var dot = document.createElement('span');
+    dot.style.cssText = 'width:22px;height:22px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,'+c.c1+','+c.c2+');border:1px solid rgba(0,0,0,.08)';
+    var label = document.createElement('span');
+    label.textContent = c.name;
+    btn.appendChild(dot);
+    btn.appendChild(label);
+    (function(combo){ btn.onclick = function(){ applyCombo(combo); closeComboMenu(); }; })(c);
+    list.appendChild(btn);
+  });
+}
+
+function applyCombo(c){
+  var root = document.documentElement;
+  root.style.setProperty('--black',  c.c1);
+  root.style.setProperty('--cream',  c.bg);
+  root.style.setProperty('--warm',   c.warm);
+  root.style.setProperty('--gold',   c.gold);
+  root.style.setProperty('--gold-light', c.goldl);
+  root.style.setProperty('--text',   c.text);
+  root.style.setProperty('--muted',  c.muted);
+  root.style.setProperty('--card',   c.card);
+  root.style.setProperty('--border', c.border);
+  root.style.setProperty('--green',  c.gold);
+  root.style.setProperty('--green-light', c.goldl);
+  // Update combo button dot
+  var dot = document.getElementById('comboBtnDot');
+  if(dot) dot.style.background = 'linear-gradient(135deg,'+c.c1+','+c.c2+')';
+  // Deactivate main pills
+  document.querySelectorAll('.theme-pill').forEach(function(p){ p.classList.remove('active'); p.style.cssText=''; });
+  // Update bar + nav bg
+  var bar=document.getElementById('themeBar'); if(bar) bar.style.background=c.bg;
+  var nav=document.querySelector('nav'); if(nav) nav.style.background=c.bg;
+}
+
+function toggleComboMenu(){
+  buildComboList();
+  var m = document.getElementById('comboMenu');
+  if(m) m.style.display = (m.style.display==='none'||!m.style.display) ? 'block' : 'none';
+}
+function closeComboMenu(){
+  var m = document.getElementById('comboMenu');
+  if(m) m.style.display = 'none';
+}
+document.addEventListener('click', function(e){
+  var btn=document.getElementById('comboBtn'), menu=document.getElementById('comboMenu');
+  if(menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) menu.style.display='none';
+});
+
+function setTheme(name, btn) {
+  var th = themes[name];
+  var root = document.documentElement;
+  var cssVars = ['--black','--cream','--warm','--gold','--gold-light','--text','--muted','--card','--border','--green','--green-light'];
+  cssVars.forEach(function(v){ root.style.setProperty(v, th[v]); });
+  var bar = document.getElementById('themeBar');
+  if(bar) bar.style.background = th.barBg;
+  document.querySelectorAll('.theme-pill').forEach(function(p){
+    p.classList.remove('active');
+    p.style.background = 'transparent';
+    p.style.color = th['--text'];
+    p.style.borderColor = th['--border'];
+  });
+  if(btn){
+    btn.classList.add('active');
+    btn.style.background = th.pillActive;
+    btn.style.color = th.pillActiveText;
+    btn.style.borderColor = th.pillActive;
+  }
+  var nav = document.querySelector('nav');
+  if(nav) nav.style.background = th.barBg;
+  // Reset combo dot back to classic dot if switching to a main pill
+  var dot = document.getElementById('comboBtnDot');
+  if(dot) dot.style.background = 'linear-gradient(135deg,'+th['--black']+','+th['--gold']+')';
+}
+
+// ── MOBILE MENU ──
+function openMenu(){ document.getElementById('mobileMenu').classList.add('open'); }
+function closeMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── TIME SELECTION ──
+var selectedTime = null;
+function selectTime(btn, time){
+  document.querySelectorAll('#booking .time-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  selectedTime = time;
+  var err = document.getElementById('timeErr');
+  if(err) err.style.display='none';
+}
+function selectClientTime(btn){
+  btn.closest('.time-grid').querySelectorAll('.time-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+// ── FIELD VALIDATION ──
+function validateField(el){
+  var group = el.closest('.form-group');
+  if(el.value.trim()){ group.classList.add('valid'); group.classList.remove('error'); }
+  else{ group.classList.remove('valid'); }
+}
+function validatePhone(el){
+  var group = el.closest('.form-group');
+  var clean = el.value.replace(/\s/g,'');
+  if(clean.length >= 9){ group.classList.add('valid'); group.classList.remove('error'); }
+  else{ group.classList.remove('valid'); }
+}
+
+// ── BOOKING ──
+function bookAppointment(){
+  var nameEl=document.getElementById('nameInput');
+  var phoneEl=document.getElementById('phoneInput');
+  var serviceEl=document.getElementById('serviceInput');
+  var dateEl=document.getElementById('dateInput');
+  var valid=true;
+
+  [nameEl,serviceEl,dateEl].forEach(function(el){
+    var group=el.closest('.form-group');
+    if(!el.value.trim()){ group.classList.add('error'); group.classList.remove('valid'); valid=false; }
+    else{ group.classList.remove('error'); }
+  });
+
+  var phoneGroup=phoneEl.closest('.form-group');
+  if(phoneEl.value.replace(/\s/g,'').length < 9){
+    phoneGroup.classList.add('error'); phoneGroup.classList.remove('valid'); valid=false;
+  } else { phoneGroup.classList.remove('error'); }
+
+  var timeErr=document.getElementById('timeErr');
+  if(!selectedTime){ if(timeErr) timeErr.style.display='block'; valid=false; }
+
+  if(!valid) return;
+
+  var name=nameEl.value.trim();
+  var phone=phoneEl.value.trim();
+  var service=serviceEl.value;
+  var date=dateEl.value;
+  var ds=new Date(date).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+  var salonEl=document.getElementById('salonName');
+  var salonName=salonEl ? salonEl.value||'de salon' : 'de salon';
+  var waNumber='31618314658';
+  var svcClean=service.replace(/[\u2702\uFE0F\uD83C\uDFA8\uD83C\uDF08\uD83D\uDC86\uD83C\uDF3F]/g,'').trim();
+  var waText=encodeURIComponent('Hoi '+salonName+', ik wil graag een afspraak maken voor '+svcClean+' op '+ds+' om '+selectedTime+'. Groetjes, '+name+' ('+phone+')');
+
+  var msgEl=document.getElementById('confirmMsg');
+  var bookBtn=document.getElementById('bookBtn');
+
+  msgEl.innerHTML='<div class="success-screen">'
+    +'<span class="success-icon">\uD83C\uDF89</span>'
+    +'<h3>Afspraak aangevraagd!</h3>'
+    +'<p>De salon heeft zojuist een melding ontvangen en zal jouw afspraak bevestigen. Je ontvangt een reminder de dag voor je afspraak.</p>'
+    +'<div class="success-detail">'
+    +'<div class="sd-row"><span>Naam</span><span>'+name+'</span></div>'
+    +'<div class="sd-row"><span>Telefoon</span><span>'+phone+'</span></div>'
+    +'<div class="sd-row"><span>Dienst</span><span>'+svcClean+'</span></div>'
+    +'<div class="sd-row"><span>Datum</span><span>'+ds+'</span></div>'
+    +'<div class="sd-row"><span>Tijd</span><span>'+selectedTime+'</span></div>'
+    +'</div>'
+    +'<a href="https://wa.me/'+waNumber+'?text='+waText+'" target="_blank" class="wa-magic-btn">'
+    +'\uD83D\uDCAC Bevestig via WhatsApp \u2192'
+    +'</a>'
+    +'<p class="success-note">Klik hierboven om direct een berichtje te sturen aan de salon \uD83D\uDE4C</p>'
+    +'</div>';
+  msgEl.style.display='block';
+  if(bookBtn) bookBtn.style.display='none';
+  msgEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ── DASHBOARD TOGGLE ──
+function confirmAppt(id,btn){ btn.classList.add('confirmed'); }
+function removeAppt(id){
+  var el=document.getElementById(id);
+  if(!el) return;
+  el.style.opacity='0'; el.style.transform='translateX(14px)'; el.style.transition='all .22s';
+  setTimeout(function(){ el.remove(); },220);
+}
+function switchView(view){
+  var bv=document.getElementById('view-barber');
+  var cv=document.getElementById('view-client');
+  var bb=document.getElementById('btn-barber');
+  var bc=document.getElementById('btn-client');
+  if(view==='barber'){
+    bv.style.display='block'; cv.style.display='none';
+    bb.className='view-btn vb-active'; bc.className='view-btn vb-inactive';
+  } else {
+    bv.style.display='none'; cv.style.display='block';
+    bc.className='view-btn vc-active'; bb.className='view-btn vb-inactive';
+  }
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  var body=btn.nextElementSibling;
+  var arrow=btn.querySelector('span');
+  var open=body.style.display==='block';
+  body.style.display=open?'none':'block';
+  if(arrow) arrow.textContent=open?'\u25be':'\u25b4';
+}
+
+// ── SET DEFAULT DATES ──
+var today=new Date().toISOString().split('T')[0];
+var di=document.getElementById('dateInput');
+if(di){ di.min=today; di.value=today; }
+var cd=document.getElementById('clientDate');
+if(cd){ cd.min=today; cd.value=today; }
+</script>
+</body>
+</html>
