@@ -23,7 +23,7 @@
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;transition:background .5s,color .5s}
 section,nav,footer,div.dash-card,div.booking-card,div.t-card,div.auto-card,div.price-card,div.stat-box,div.faq-item,div.obj-card,div.mini-cta,div.step-box,div.feature-icon,div.pn-box,div.rem-item,div.trust-bar,div.trust-item{transition:background .4s,border-color .4s,color .4s}
-
+ 
 /* STICKY WA BUTTON */
 .sticky-wa{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
 .sticky-wa-btn{display:flex;align-items:center;gap:.6rem;background:#25D366;color:white;padding:.75rem 1.2rem;border-radius:50px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .2s;white-space:nowrap}
@@ -33,20 +33,20 @@ section,nav,footer,div.dash-card,div.booking-card,div.t-card,div.auto-card,div.p
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
 .visitor-pill{background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:white;font-size:.72rem;font-weight:600;padding:.35rem .8rem;border-radius:50px;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
 .visitor-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse 1.5s infinite;flex-shrink:0}
-
+ 
 /* TRUST BAR */
 .trust-bar{background:var(--black);padding:1.5rem;border-bottom:1px solid rgba(255,255,255,.06);min-height:auto}
 .trust-inner{display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;max-width:900px;margin:0 auto}
 .trust-item{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.45);font-size:.8rem;font-weight:600;white-space:nowrap}
 .trust-item .ti{font-size:1.1rem}
-
+ 
 /* FREE MONTH BANNER */
 .free-banner{background:linear-gradient(90deg,#1a2e1f,#0f4025);border:1px solid rgba(82,183,136,.3);border-radius:14px;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .free-banner .fb-icon{font-size:1.5rem;flex-shrink:0}
 .free-banner p{color:rgba(255,255,255,.85);font-size:.88rem;line-height:1.5;flex:1}
 .free-banner strong{color:#86efac}
 .free-banner .fb-badge{background:var(--green-light);color:var(--black);font-size:.72rem;font-weight:800;padding:.25rem .75rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
-
+ 
 /* OBJECTIONS */
 #objections{background:var(--cream);min-height:auto;padding:3.5rem 1.5rem}
 .obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:900px}
@@ -55,10 +55,10 @@ section,nav,footer,div.dash-card,div.booking-card,div.t-card,div.auto-card,div.p
 .obj-q::before{content:'"';font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--border);display:block;line-height:.5;margin-bottom:.4rem}
 .obj-a{font-size:.85rem;color:var(--text);line-height:1.6}
 .obj-a strong{color:var(--green)}
-
+ 
 /* DEMO BANNER */
 .demo-banner{background:#111;color:var(--gold-light);text-align:center;padding:.5rem 1rem;font-size:.75rem;font-weight:600;letter-spacing:.03em;position:fixed;top:0;left:0;right:0;z-index:200}
-
+ 
 /* NAV */
 nav{position:fixed;top:78px;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.5rem;background:rgba(245,240,232,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--black)}
@@ -74,27 +74,27 @@ nav{position:fixed;top:78px;left:0;right:0;z-index:100;display:flex;justify-cont
 .mobile-menu a{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--black);text-decoration:none}
 .close-btn{position:absolute;top:1.2rem;right:1.5rem;font-size:1.4rem;cursor:pointer;background:none;border:none;color:var(--black)}
 .mobile-cta-btn{background:var(--gold)!important;color:var(--black)!important;padding:.9rem 2.2rem;border-radius:50px;font-weight:800!important;font-size:.95rem!important;margin-top:.5rem}
-
+ 
 /* SHARED */
 .section-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
 .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4.5vw,2.7rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:.8rem}
 .section-desc{font-size:.97rem;color:var(--muted);line-height:1.7;margin-bottom:2.2rem;max-width:520px}
 .container{max-width:1100px;margin:0 auto;width:100%}
 section{padding:5rem 1.5rem 3.5rem}
-
+ 
 /* BUTTONS */
 .btn-gold{display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:var(--black);padding:.85rem 1.7rem;border-radius:50px;font-weight:800;font-size:.92rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.35)}
 .btn-outline{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--gold-light);padding:.85rem 1.7rem;border-radius:50px;border:2px solid rgba(201,168,76,.4);font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-
+ 
 /* MINI CTA */
 .mini-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding:1.1rem 1.4rem;background:var(--black);border-radius:14px;border:1px solid rgba(201,168,76,.2)}
 .mini-cta p{color:rgba(245,240,232,.75);font-size:.88rem;font-weight:500}
 .mini-cta p strong{color:var(--gold-light)}
 .mini-cta a{display:inline-flex;align-items:center;gap:.35rem;background:var(--gold);color:var(--black);padding:.6rem 1.2rem;border-radius:50px;font-weight:800;font-size:.82rem;text-decoration:none;white-space:nowrap;transition:all .2s;flex-shrink:0}
 .mini-cta a:hover{background:var(--gold-light);transform:translateY(-1px)}
-
+ 
 /* HERO */
 #hero{background:var(--black);color:var(--cream);min-height:90vh;padding-top:10rem;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);pointer-events:none}
@@ -110,7 +110,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .hero-social{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08)}
 .hero-stat .s-num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);display:block;line-height:1}
 .hero-stat .s-label{font-size:.7rem;color:rgba(245,240,232,.45);margin-top:.15rem;display:block}
-
+ 
 /* PHONE MOCKUP */
 .phone-wrap{position:relative}
 .phone-mockup{background:#1a1a1a;border-radius:34px;border:5px solid #252525;padding:1.7rem 1.3rem 2rem;box-shadow:0 40px 80px rgba(0,0,0,.55)}
@@ -124,7 +124,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .floating-badge .fi{font-size:1.1rem}
 .floating-badge strong{display:block;font-size:.8rem;color:var(--black)}
 .floating-badge span{font-size:.68rem;color:var(--muted)}
-
+ 
 /* TESTIMONIALS */
 #testimonials{background:var(--warm);padding:2.5rem 1.5rem;min-height:auto}
 .t-bar{display:flex;gap:1.2rem;flex-wrap:wrap}
@@ -133,7 +133,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .t-card .quote{font-size:.85rem;color:var(--text);line-height:1.6;font-style:italic;margin-bottom:.5rem}
 .t-card .author{font-size:.72rem;font-weight:700;color:var(--muted)}
 .t-card .pill{display:inline-block;background:#f0faf4;color:var(--green);font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:50px;margin-top:.4rem;border:1px solid #86efac}
-
+ 
 /* BOOKING */
 #booking{background:var(--cream)}
 .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
@@ -162,7 +162,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .feature-icon{width:38px;height:38px;border-radius:9px;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
 .feature-item strong{display:block;font-size:.88rem;margin-bottom:.12rem}
 .feature-item span{font-size:.8rem;color:var(--muted);line-height:1.5}
-
+ 
 /* MOBILE PREVIEW */
 #mobile-preview{background:var(--warm);min-height:auto;padding:3.5rem 1.5rem}
 .phones-row{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
@@ -181,7 +181,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .mini-btn{background:var(--black);color:white;border-radius:5px;padding:.28rem;font-size:.52rem;font-weight:700;text-align:center;margin-top:.28rem}
 .mini-ok{background:#f0faf4;border:1px solid var(--green-light);border-radius:5px;padding:.28rem;font-size:.49rem;color:var(--green);text-align:center;margin-top:.28rem;font-weight:600}
 .mini-caption{font-size:.72rem;color:var(--muted);margin-top:.55rem}
-
+ 
 /* DASHBOARD */
 #dashboard{background:var(--cream)}
 .view-toggle{display:inline-flex;background:var(--warm);border-radius:11px;padding:3px;gap:3px;margin-bottom:1.6rem;border:1.5px solid var(--border)}
@@ -208,7 +208,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .appt-btn.remove:hover{background:#fef2f2;border-color:#fca5a5}
 .appt-btn.confirmed{background:#f0faf4;border-color:#86efac}
 .stat-grid{display:flex;flex-direction:column;gap:.65rem}
-.stat-box{background:var(--cream);border-radius:11px;padding:.9rem 1.1rem;border:1px solid var(--border)}
+.stat-box{background:var(--cream);border-radius:11px;padding:.9rem 1.1rem;border:1px solid var(--border);transition:transform .35s cubic-bezier(.175,.885,.32,1.275),background .35s}
 .stat-box .sl{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.18rem}
 .stat-box .sn{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--black);line-height:1}
 .stat-box .ss{font-size:.7rem;color:var(--green);font-weight:500;margin-top:.12rem}
@@ -219,7 +219,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .client-header .ci{font-size:1.8rem;margin-bottom:.35rem}
 .client-header h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700}
 .client-header p{font-size:.78rem;color:var(--muted)}
-
+ 
 /* AUTOMATIONS */
 #automations{background:var(--black);color:var(--cream)}
 #automations .section-title{color:var(--cream)}
@@ -233,7 +233,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .chat-msg.green-msg{background:#1a2e1f;border:1px solid #2d6a4f;color:#a7f3d0}
 .chat-msg .lnk{color:#5a3e00;text-decoration:underline;font-weight:700}
 .chat-container{display:flex;flex-direction:column}
-
+ 
 /* COMPARISON */
 #comparison{background:var(--warm)}
 .compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.3rem;align-items:start}
@@ -253,21 +253,21 @@ section{padding:5rem 1.5rem 3.5rem}
 .compare-card.good .compare-list li{color:#14532d}
 .vs-col{display:flex;align-items:center;justify-content:center;padding-top:5.5rem}
 .vs-circle{width:44px;height:44px;background:var(--black);color:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem}
-
+ 
 /* URGENCY */
 .urgency-bar{background:linear-gradient(90deg,#1a0a00,#2d1500);border:1px solid rgba(201,168,76,.3);border-radius:13px;padding:.95rem 1.3rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-bottom:1.8rem}
 .urgency-bar .ui{font-size:1.3rem;flex-shrink:0}
 .urgency-bar p{color:rgba(255,255,255,.8);font-size:.85rem;line-height:1.5;flex:1}
 .urgency-bar strong{color:var(--gold-light)}
 .urgency-bar .spots{background:var(--gold);color:var(--black);font-size:.72rem;font-weight:800;padding:.22rem .65rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
-
+ 
 /* FAQ */
 #faq{background:var(--cream);min-height:auto;padding:3.5rem 1.5rem}
 .faq-list{max-width:660px;display:flex;flex-direction:column;gap:.65rem}
 .faq-item{background:var(--card);border-radius:14px;border:1.5px solid var(--border);overflow:hidden}
 .faq-q{width:100%;text-align:left;padding:1rem 1.2rem;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;color:var(--black);display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .faq-a{display:none;padding:0 1.2rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.7}
-
+ 
 /* PRICING */
 #pricing{background:var(--warm);min-height:auto;padding:3.5rem 1.5rem}
 .pricing-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;max-width:640px;margin-bottom:1.8rem}
@@ -293,7 +293,7 @@ section{padding:5rem 1.5rem 3.5rem}
 .price-table td:not(:first-child){text-align:center}
 .price-table tr:last-child td{border-bottom:none}
 .price-table tr:nth-child(even) td{background:#fafaf8}
-
+ 
 /* CTA */
 #cta{background:var(--black);color:var(--cream);text-align:center;min-height:auto;padding:4rem 1.5rem}
 #cta .section-title{color:var(--cream)}
@@ -305,17 +305,17 @@ section{padding:5rem 1.5rem 3.5rem}
 .cta-contact-btn:hover{background:rgba(255,255,255,.12)}
 .cta-gs{display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08)}
 .cta-g{font-size:.78rem;color:rgba(245,240,232,.4);display:flex;align-items:center;gap:.3rem}
-
+ 
 /* FOOTER */
 footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,255,.22);font-size:.72rem}
-
+ 
 /* TIMELINE */
 .timeline-step{display:flex;gap:1.2rem;align-items:flex-start;padding-bottom:1.5rem;position:relative;padding-left:.5rem;border-left:2px solid rgba(201,168,76,.25)}
 .ts-dot{width:32px;height:32px;border-radius:50%;background:#222;border:2px solid var(--gold);color:var(--gold);font-family:'Playfair Display',serif;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:-17px}
 .ts-body{padding-top:.2rem;padding-bottom:.5rem}
 .ts-body strong{display:block;font-size:.92rem;color:var(--cream);margin-bottom:.2rem;font-weight:700}
 .ts-body p{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.5}
-
+ 
 /* CALCULATOR */
 .calc-row{margin-bottom:1.2rem}
 .calc-row:last-child{margin-bottom:0}
@@ -323,7 +323,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .calc-row label strong{color:var(--gold);font-size:.9rem}
 .slider{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--border);outline:none;cursor:pointer}
 .slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-
+ 
 /* FIELD VALIDATION */
 .field-error{display:none;font-size:.72rem;color:#dc2626;font-weight:600;margin-top:.25rem}
 .form-group.error input,.form-group.error select{border-color:#dc2626}
@@ -331,7 +331,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .form-group.valid input,.form-group.valid select{border-color:var(--green-light)}
 .form-group.valid::after{content:'✓';color:var(--green);font-weight:700;font-size:.85rem;position:absolute;right:.9rem;top:2.4rem}
 .form-group{position:relative}
-
+ 
 /* SUCCESS SCREEN */
 .success-screen{background:linear-gradient(135deg,#f0faf4,#e8f5f0);border:2px solid var(--green-light);border-radius:18px;padding:2rem;text-align:center;animation:popIn .4s ease}
 @keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
@@ -346,7 +346,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .wa-magic-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;background:#25D366;color:white;padding:.9rem 1.5rem;border-radius:50px;font-weight:800;font-size:.92rem;text-decoration:none;transition:all .2s;width:100%;border:none;cursor:pointer}
 .wa-magic-btn:hover{background:#1fb558;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
 .success-note{font-size:.72rem;color:var(--muted);margin-top:.7rem}
-
+ 
 /* PORTFOLIO */
 #portfolio{background:var(--black);min-height:auto;padding:3.5rem 1.5rem}
 .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
@@ -357,7 +357,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .portfolio-item:hover .p-overlay{opacity:1}
 .portfolio-item .p-label{color:white;font-size:.72rem;font-weight:700}
 .portfolio-note{font-size:.8rem;color:rgba(255,255,255,.4);text-align:center}
-
+ 
 /* LINK EXPLAINER */
 .link-explain{background:var(--black);min-height:auto;padding:3.5rem 1.5rem}
 .link-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:820px}
@@ -380,7 +380,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .lc-steps li{font-size:.82rem;display:flex;align-items:flex-start;gap:.6rem}
 .lc.jij .lc-steps li{color:rgba(255,255,255,.6)}
 .lc.klant .lc-steps li{color:rgba(167,243,208,.65)}
-
+ 
 /* BEFORE AFTER */
 .ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:820px}
 .ba-card{border-radius:18px;padding:1.8rem;border:2px solid}
@@ -396,7 +396,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .ba-card.before .ba-msg.reply{background:#fecaca}
 .ba-card.after .ba-msg.reply{background:#dcfce7;border-color:#86efac}
 .ba-time{font-size:.68rem;font-weight:600;margin-top:.3rem;opacity:.6;text-align:right}
-
+ 
 /* COUNTDOWN */
 .countdown-wrap{background:var(--black);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:1.8rem;text-align:center;max-width:600px}
 .countdown-label{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
@@ -405,13 +405,13 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 .cd-block .cn{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);display:block;line-height:1}
 .cd-block .cl{font-size:.62rem;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
 .cd-sep{font-size:1.8rem;font-weight:900;color:rgba(255,255,255,.2);margin-top:-.5rem}
-
+ 
 /* SOCIAL PROOF NUMBERS */
 .proof-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:820px;margin-bottom:2rem}
 .pn-box{background:var(--card);border-radius:16px;padding:1.4rem;text-align:center;border:1px solid var(--border)}
 .pn-box .pn-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--black);line-height:1;display:block}
 .pn-box .pn-label{font-size:.75rem;color:var(--muted);margin-top:.3rem;display:block;line-height:1.4}
-
+ 
 /* THEME BAR */
 #themeBar{position:fixed;top:32px;left:0;right:0;z-index:98;background:rgba(245,240,232,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.45rem 1.5rem;transition:background .5s,border-color .5s;overflow:visible}
 .theme-bar-inner{display:flex;align-items:center;gap:.75rem;max-width:1100px;margin:0 auto;flex-wrap:nowrap;overflow:visible}
@@ -425,7 +425,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 @media(max-width:900px){.theme-bar-hint{display:none}}
 @media(max-width:700px){.theme-bar-label{display:none}.theme-pills .theme-pill:nth-child(n+4){display:none}}
 @media(max-width:480px){.theme-pills .theme-pill:nth-child(n+3){display:none}}
-
+ 
 /* ── MOBILE ── */
 @media(max-width:768px){
   .nav-links{display:none}
@@ -469,9 +469,9 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
 </style>
 </head>
 <body>
-
+ 
 <div class="demo-banner">🎯 Live demo — zo ziet jouw booking tool eruit · <strong>Volledig werkend</strong></div>
-
+ 
 <!-- THEME BAR — bovenaan, past hele site aan -->
 <div id="themeBar">
   <div class="theme-bar-inner">
@@ -493,7 +493,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
         <span class="tp-dot" style="background:linear-gradient(135deg,#1b4332,#52b788)"></span>Donker Groen
       </button>
     </div>
-
+ 
     <!-- DROPDOWN MET 20 COMBO'S -->
     <div style="position:relative">
       <button id="comboBtn" onclick="toggleComboMenu()" style="display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .85rem;border-radius:50px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s;white-space:nowrap">
@@ -505,11 +505,11 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
         <div id="comboList"></div>
       </div>
     </div>
-
+ 
     <span class="theme-bar-hint">👆 Druk op een kleur — hele site past mee</span>
   </div>
 </div>
-
+ 
 <!-- STICKY WA BUTTON -->
 <div class="sticky-wa">
   <div class="visitor-pill"><div class="visitor-dot"></div><span id="visitorCount">4 kappers</span> bekijken dit nu</div>
@@ -518,7 +518,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <span class="sticky-pulse"></span>
   </a>
 </div>
-
+ 
 <nav>
   <div class="logo">Boek<span>Direct</span></div>
   <ul class="nav-links">
@@ -529,7 +529,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
   </ul>
   <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
 </nav>
-
+ 
 <div class="mobile-menu" id="mobileMenu">
   <button class="close-btn" onclick="closeMenu()">✕</button>
   <a href="#booking" onclick="closeMenu()">Booking</a>
@@ -538,7 +538,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
   <a href="#pricing" onclick="closeMenu()">Prijs</a>
   <a href="#cta" class="mobile-cta-btn" onclick="closeMenu()">💬 Start nu</a>
 </div>
-
+ 
 <!-- TRUST BAR -->
 <div class="trust-bar" style="padding-top:8.8rem">
   <div class="trust-inner">
@@ -550,7 +550,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="trust-item"><span class="ti">🇳🇱</span> Gemaakt in Nederland</div>
   </div>
 </div>
-
+ 
 <!-- HERO -->
 <section id="hero">
   <div class="container">
@@ -590,7 +590,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <!-- TESTIMONIALS -->
 <section id="testimonials">
   <div class="container">
@@ -616,7 +616,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <!-- BEFORE / AFTER DM -->
 <section style="background:var(--cream);min-height:auto;padding:3.5rem 1.5rem">
   <div class="container">
@@ -648,7 +648,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <!-- PORTFOLIO -->
 <section id="portfolio">
   <div class="container">
@@ -680,7 +680,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <!-- LINK UITLEG -->
 <div class="link-explain">
   <div class="container">
@@ -707,7 +707,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </div>
-
+ 
 <!-- BOOKING -->
 <section id="booking">
   <div class="container">
@@ -785,7 +785,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta"><p><strong>Wil je dit voor jouw salon?</strong> Ik zet het binnen 1 week live.</p><a href="#cta">💬 Stuur me een bericht →</a></div>
   </div>
 </section>
-
+ 
 <!-- MOBILE PREVIEW -->
 <section id="mobile-preview">
   <div class="container">
@@ -812,7 +812,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta"><p><strong>Jouw klanten boeken zo.</strong> Klaar om dit in te stellen?</p><a href="#cta">👉 Ja, ik wil dit ook →</a></div>
   </div>
 </section>
-
+ 
 <!-- DASHBOARD -->
 <section id="dashboard">
   <div class="container">
@@ -823,7 +823,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
       <button class="view-btn vb-active" id="btn-barber" onclick="switchView('barber')">✂️ Kapper weergave</button>
       <button class="view-btn vb-inactive" id="btn-client" onclick="switchView('client')">👤 Klant weergave</button>
     </div>
-
+ 
     <div id="view-barber">
       <div class="dash-layout">
         <div class="dash-card">
@@ -839,9 +839,9 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
           <div class="dash-card">
             <h3 style="margin-bottom:.9rem">📊 Statistieken</h3>
             <div class="stat-grid">
-              <div class="stat-box"><div class="sl">Vandaag</div><div class="sn">5</div><div class="ss">↑ afspraken</div></div>
-              <div class="stat-box"><div class="sl">Deze week</div><div class="sn">18</div><div class="ss">↑ +3 vs vorige week</div></div>
-              <div class="stat-box"><div class="sl">No-shows</div><div class="sn">0</div><div class="ss" style="color:var(--green)">✓ Reminders werken</div></div>
+              <div class="stat-box"><div class="sl">Vandaag</div><div class="sn" id="statVandaag">5</div><div class="ss" id="statVandaagSub">↑ afspraken</div></div>
+              <div class="stat-box"><div class="sl">Deze week</div><div class="sn" id="statWeek">18</div><div class="ss">↑ +3 vs vorige week</div></div>
+              <div class="stat-box"><div class="sl">No-shows</div><div class="sn" id="statNoshows">0</div><div class="ss" style="color:var(--green)">✓ Reminders werken</div></div>
             </div>
           </div>
           <div class="dash-card">
@@ -855,7 +855,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
         </div>
       </div>
     </div>
-
+ 
     <div id="view-client" style="display:none">
       <div class="client-card">
         <div class="client-header"><div class="ci">✂️</div><h3>Salon Roos</h3><p>Boek hier je afspraak — klaar in 30 seconden</p></div>
@@ -887,20 +887,20 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
       </div>
       <p style="margin-top:.9rem;font-size:.82rem;color:var(--muted)">👆 Dit zien <strong>jouw klanten</strong> — simpel, geen dashboard, gewoon boeken.</p>
     </div>
-
+ 
     <div class="mini-cta"><p><strong>Dit overzicht wil je hebben.</strong> Geen post-its, geen chaos.</p><a href="#cta">💬 Wil je dit ook? →</a></div>
   </div>
 </section>
-
+ 
 <!-- AUTOMATIONS -->
 <section id="automations">
   <div class="container">
     <span class="section-tag">④ Automatisering</span>
     <h2 class="section-title">Jij knip —<br><em style="color:var(--gold);font-style:italic">wij sturen</em></h2>
     <p class="section-desc">Stel je eigen DM-antwoord en reminder in. Zo ziet jouw klant het straks echt.</p>
-
+ 
     <div class="auto-grid">
-
+ 
       <!-- DM BUILDER -->
       <div class="auto-card">
         <div class="auto-tag">🤖 Stel je auto-reply in</div>
@@ -923,7 +923,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
           <div class="chat-msg left" style="font-size:.78rem">Top, ik heb geboekt! 😊</div>
         </div>
       </div>
-
+ 
       <!-- REMINDER BUILDER -->
       <div class="auto-card">
         <div class="auto-tag">⏰ Stel je reminder in</div>
@@ -954,7 +954,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta"><p><strong>Automatisch antwoorden op DM's</strong> — nooit meer handmatig typen.</p><a href="#cta">🚀 Laat me dit instellen →</a></div>
   </div>
 </section>
-
+ 
 <!-- COMPARISON -->
 <section id="comparison">
   <div class="container">
@@ -987,7 +987,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta"><p><strong>Klaar met de chaos?</strong> Stuur me een bericht en ik zet jouw salon live.</p><a href="#cta">💬 Ja, ik wil dit! →</a></div>
   </div>
 </section>
-
+ 
 <!-- HOW IT WORKS TIMELINE -->
 <section id="howitworks" style="background:var(--black);color:var(--cream);min-height:auto;padding:3.5rem 1.5rem">
   <div class="container">
@@ -1003,7 +1003,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta" style="margin-top:2.5rem"><p><strong>Wil je dit binnen 1 week live?</strong> Stuur me een bericht.</p><a href="#cta">💬 Start nu →</a></div>
   </div>
 </section>
-
+ 
 <!-- ROI CALCULATOR -->
 <section id="calculator" style="background:var(--warm);min-height:auto;padding:3.5rem 1.5rem">
   <div class="container">
@@ -1049,7 +1049,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta" style="max-width:760px"><p><strong>Elke maand meer verdienen?</strong> Ik zet het binnen 1 week op.</p><a href="#cta">💬 Ja, ik doe mee →</a></div>
   </div>
 </section>
-
+ 
 <!-- PROOF NUMBERS -->
 <section style="background:var(--warm);min-height:auto;padding:3rem 1.5rem">
   <div class="container">
@@ -1075,7 +1075,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <!-- OBJECTIONS -->
 <section id="objections">
   <div class="container">
@@ -1111,7 +1111,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta" style="max-width:900px;margin-top:2rem"><p><strong>Twijfel weg?</strong> Stuur me een bericht — ik beantwoord alles persoonlijk.</p><a href="#cta">💬 Ik wil dit proberen →</a></div>
   </div>
 </section>
-
+ 
 <!-- FAQ -->
 <section id="faq">
   <div class="container">
@@ -1127,7 +1127,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <div class="mini-cta" style="max-width:660px"><p><strong>Nog vragen?</strong> Ik beantwoord ze persoonlijk.</p><a href="#cta">💬 Stel je vraag →</a></div>
   </div>
 </section>
-
+ 
 <!-- PRICING -->
 <section id="pricing">
   <div class="container">
@@ -1166,7 +1166,7 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     <p style="font-size:.8rem;color:var(--muted);margin-top:1.1rem">💡 Bij 1 extra klant per maand heb je het al terugverdiend.</p>
   </div>
 </section>
-
+ 
 <!-- CTA -->
 <section id="cta">
   <div class="container">
@@ -1180,11 +1180,13 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
       <p><strong>Eerste maand gratis.</strong> Stuur me vandaag een bericht en ik stel alles gratis in — je betaalt pas vanaf maand 2. <strong>Geen risico, geen verplichting.</strong></p>
       <span class="fb-badge">Tijdelijk aanbod</span>
     </div>
-
+ 
     <!-- COUNTDOWN -->
     <div class="countdown-wrap" style="margin:0 auto 2.5rem">
-      <div class="countdown-label">⏰ Aanbieding verloopt over</div>
+      <div class="countdown-label">⏰ Aanbieding (eerste maand gratis) verloopt over</div>
       <div class="countdown-nums">
+        <div class="cd-block"><span class="cn" id="cdD">06</span><span class="cl">dagen</span></div>
+        <div class="cd-sep">:</div>
         <div class="cd-block"><span class="cn" id="cdH">23</span><span class="cl">uur</span></div>
         <div class="cd-sep">:</div>
         <div class="cd-block"><span class="cn" id="cdM">47</span><span class="cl">min</span></div>
@@ -1210,9 +1212,9 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
     </div>
   </div>
 </section>
-
+ 
 <footer>© 2025 BoekDirect — Demo pagina · Gemaakt voor kapperssalons</footer>
-
+ 
 <script>
 // ── URL PARAMETER: ?salon=KapperNoord personaliseert de pagina ──
 (function(){
@@ -1231,25 +1233,42 @@ footer{text-align:center;padding:1.3rem;background:#050505;color:rgba(255,255,25
   if(salonInput){ salonInput.value = n; }
   document.title = 'BoekDirect – Demo voor '+n;
 })();
-
-// ── COUNTDOWN TIMER ──
+ 
+// ── COUNTDOWN TIMER — 7 dagen, blijft lopen ook na sluiten ──
 (function(){
-  var endTime = sessionStorage.getItem('cdEnd');
-  if(!endTime){ endTime = Date.now() + (23*3600+47*60+12)*1000; sessionStorage.setItem('cdEnd',endTime); }
+  var KEY = 'boekdirect_cd_end';
+  var DURATION = 7 * 24 * 3600 * 1000; // 7 dagen in ms
+  var endTime = localStorage.getItem(KEY);
+  if(!endTime || isNaN(Number(endTime))){
+    endTime = Date.now() + DURATION;
+    localStorage.setItem(KEY, endTime);
+  }
+  endTime = Number(endTime);
+  function pad(n){ return String(n).padStart(2,'0'); }
   function tick(){
     var diff = Math.max(0, endTime - Date.now());
-    var h = Math.floor(diff/3600000);
-    var m = Math.floor((diff%3600000)/60000);
-    var s = Math.floor((diff%60000)/1000);
-    function pad(n){ return String(n).padStart(2,'0'); }
-    var elH=document.getElementById('cdH'),elM=document.getElementById('cdM'),elS=document.getElementById('cdS');
-    if(elH) elH.textContent=pad(h);
-    if(elM) elM.textContent=pad(m);
-    if(elS) elS.textContent=pad(s);
+    var days    = Math.floor(diff / 86400000);
+    var hours   = Math.floor((diff % 86400000) / 3600000);
+    var minutes = Math.floor((diff % 3600000) / 60000);
+    var seconds = Math.floor((diff % 60000) / 1000);
+    var elH=document.getElementById('cdH');
+    var elM=document.getElementById('cdM');
+    var elS=document.getElementById('cdS');
+    var elD=document.getElementById('cdD');
+    if(elD) elD.textContent = pad(days);
+    if(elH) elH.textContent = pad(hours);
+    if(elM) elM.textContent = pad(minutes);
+    if(elS) elS.textContent = pad(seconds);
+    if(diff === 0){
+      // Reset na aflopen
+      endTime = Date.now() + DURATION;
+      localStorage.setItem(KEY, endTime);
+    }
   }
-  tick(); setInterval(tick,1000);
+  tick();
+  setInterval(tick, 1000);
 })();
-
+ 
 // ── VISITOR COUNTER ──
 var vNames=['3 kappers','4 kappers','5 kappers','3 kappers','6 kappers','4 kappers'];
 var vi=0;
@@ -1258,7 +1277,7 @@ setInterval(function(){
   var el=document.getElementById('visitorCount');
   if(el) el.textContent=vNames[vi];
 },4800);
-
+ 
 // ── AUTOMATIONS LIVE PREVIEW ──
 function updatePreview(){
   var name=(document.getElementById('salonName')||{value:'Jouw Salon'}).value||'Jouw Salon';
@@ -1278,7 +1297,7 @@ function updateReminder(){
   if(!el) return;
   el.innerHTML='\uD83D\uDD14 <strong>Reminder '+name+'</strong><br><br>Je afspraak is <strong>'+when+' om 14:00</strong>.<br>Adres: '+addr+'<br><br>'+(extra?extra+'<br><br>':'')+'Kan je niet? Reageer even!';
 }
-
+ 
 // ── ROI CALCULATOR ──
 function calcROI(){
   var ns=document.getElementById('slNoshows');
@@ -1295,7 +1314,7 @@ function calcROI(){
   if(rT) rT.textContent=timeMonth+'u';
   if(rN) rN.innerHTML='Netto winst: <strong style="color:var(--gold-light)">\u20AC'+net+'/mnd</strong>';
 }
-
+ 
 // ── THEME SWITCHER — past HELE site aan via CSS variabelen ──
 var themes = {
   classic: {'--black':'#0a0a0a','--cream':'#f5f0e8','--warm':'#ede6da','--gold':'#c9a84c','--gold-light':'#e8c97a','--text':'#1a1a1a','--muted':'#6b6b6b','--card':'#ffffff','--border':'#e0d8cc','--green':'#2d6a4f','--green-light':'#52b788',barBg:'rgba(245,240,232,.98)',pillActive:'#0a0a0a',pillActiveText:'#f5f0e8'},
@@ -1304,7 +1323,7 @@ var themes = {
   rose:    {'--black':'#4a0020','--cream':'#fff0f5','--warm':'#fce4ec','--gold':'#e91e63','--gold-light':'#f06292','--text':'#3a0018','--muted':'#a0607a','--card':'#ffffff','--border':'#f8bbd0','--green':'#880e4f','--green-light':'#e91e63',barBg:'rgba(255,240,245,.98)',pillActive:'#4a0020',pillActiveText:'#fff'},
   forest:  {'--black':'#1b4332','--cream':'#e8f5ee','--warm':'#d4eddf','--gold':'#52b788','--gold-light':'#95d5b2','--text':'#1b4332','--muted':'#4a7c62','--card':'#ffffff','--border':'#b7e4c7','--green':'#1b4332','--green-light':'#52b788',barBg:'rgba(232,245,238,.98)',pillActive:'#1b4332',pillActiveText:'#95d5b2'}
 };
-
+ 
 // 20 extra kleurencombinaties
 var combos = [
   {name:'Midnight Purple',   c1:'#1a0533',c2:'#9b59b6',bg:'#f5f0ff',warm:'#ece0fa',card:'#fff',border:'#d8c8f0',text:'#1a0533',muted:'#7a5a99',gold:'#9b59b6',goldl:'#c39bd3'},
@@ -1328,7 +1347,7 @@ var combos = [
   {name:'Cognac & Cream',    c1:'#2a1400',c2:'#8b4513',bg:'#faf3ec',warm:'#f0e0cc',card:'#fff',border:'#e0c8a8',text:'#2a1400',muted:'#705030',gold:'#8b4513',goldl:'#c07840'},
   {name:'Lavender Dream',    c1:'#1a0d2e',c2:'#8b5cf6',bg:'#f5f0ff',warm:'#ebe0ff',card:'#fff',border:'#d0b8f8',text:'#1a0d2e',muted:'#604090',gold:'#8b5cf6',goldl:'#b090f8'}
 ];
-
+ 
 function buildComboList(){
   var list = document.getElementById('comboList');
   if(!list) return;
@@ -1348,7 +1367,7 @@ function buildComboList(){
     list.appendChild(btn);
   });
 }
-
+ 
 function applyCombo(c){
   var root = document.documentElement;
   root.style.setProperty('--black',  c.c1);
@@ -1371,7 +1390,7 @@ function applyCombo(c){
   var bar=document.getElementById('themeBar'); if(bar) bar.style.background=c.bg;
   var nav=document.querySelector('nav'); if(nav) nav.style.background=c.bg;
 }
-
+ 
 function toggleComboMenu(){
   buildComboList();
   var m = document.getElementById('comboMenu');
@@ -1385,7 +1404,7 @@ document.addEventListener('click', function(e){
   var btn=document.getElementById('comboBtn'), menu=document.getElementById('comboMenu');
   if(menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) menu.style.display='none';
 });
-
+ 
 function setTheme(name, btn) {
   var th = themes[name];
   var root = document.documentElement;
@@ -1411,11 +1430,11 @@ function setTheme(name, btn) {
   var dot = document.getElementById('comboBtnDot');
   if(dot) dot.style.background = 'linear-gradient(135deg,'+th['--black']+','+th['--gold']+')';
 }
-
+ 
 // ── MOBILE MENU ──
 function openMenu(){ document.getElementById('mobileMenu').classList.add('open'); }
 function closeMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
-
+ 
 // ── TIME SELECTION ──
 var selectedTime = null;
 function selectTime(btn, time){
@@ -1429,7 +1448,7 @@ function selectClientTime(btn){
   btn.closest('.time-grid').querySelectorAll('.time-btn').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
 }
-
+ 
 // ── FIELD VALIDATION ──
 function validateField(el){
   var group = el.closest('.form-group');
@@ -1442,7 +1461,7 @@ function validatePhone(el){
   if(clean.length >= 9){ group.classList.add('valid'); group.classList.remove('error'); }
   else{ group.classList.remove('valid'); }
 }
-
+ 
 // ── BOOKING ──
 function bookAppointment(){
   var nameEl=document.getElementById('nameInput');
@@ -1450,23 +1469,23 @@ function bookAppointment(){
   var serviceEl=document.getElementById('serviceInput');
   var dateEl=document.getElementById('dateInput');
   var valid=true;
-
+ 
   [nameEl,serviceEl,dateEl].forEach(function(el){
     var group=el.closest('.form-group');
     if(!el.value.trim()){ group.classList.add('error'); group.classList.remove('valid'); valid=false; }
     else{ group.classList.remove('error'); }
   });
-
+ 
   var phoneGroup=phoneEl.closest('.form-group');
   if(phoneEl.value.replace(/\s/g,'').length < 9){
     phoneGroup.classList.add('error'); phoneGroup.classList.remove('valid'); valid=false;
   } else { phoneGroup.classList.remove('error'); }
-
+ 
   var timeErr=document.getElementById('timeErr');
   if(!selectedTime){ if(timeErr) timeErr.style.display='block'; valid=false; }
-
+ 
   if(!valid) return;
-
+ 
   var name=nameEl.value.trim();
   var phone=phoneEl.value.trim();
   var service=serviceEl.value;
@@ -1477,10 +1496,10 @@ function bookAppointment(){
   var waNumber='31618314658';
   var svcClean=service.replace(/[\u2702\uFE0F\uD83C\uDFA8\uD83C\uDF08\uD83D\uDC86\uD83C\uDF3F]/g,'').trim();
   var waText=encodeURIComponent('Hoi '+salonName+', ik wil graag een afspraak maken voor '+svcClean+' op '+ds+' om '+selectedTime+'. Groetjes, '+name+' ('+phone+')');
-
+ 
   var msgEl=document.getElementById('confirmMsg');
   var bookBtn=document.getElementById('bookBtn');
-
+ 
   msgEl.innerHTML='<div class="success-screen">'
     +'<span class="success-icon">\uD83C\uDF89</span>'
     +'<h3>Afspraak aangevraagd!</h3>'
@@ -1501,14 +1520,96 @@ function bookAppointment(){
   if(bookBtn) bookBtn.style.display='none';
   msgEl.scrollIntoView({behavior:'smooth',block:'center'});
 }
-
+ 
 // ── DASHBOARD TOGGLE ──
-function confirmAppt(id,btn){ btn.classList.add('confirmed'); }
-function removeAppt(id){
-  var el=document.getElementById(id);
+function animateNumber(el, from, to, duration){
   if(!el) return;
-  el.style.opacity='0'; el.style.transform='translateX(14px)'; el.style.transition='all .22s';
-  setTimeout(function(){ el.remove(); },220);
+  var start = null;
+  var diff = to - from;
+  function step(ts){
+    if(!start) start = ts;
+    var progress = Math.min((ts - start) / duration, 1);
+    // Easing: easeOutExpo
+    var ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    el.textContent = Math.round(from + diff * ease);
+    if(progress < 1) requestAnimationFrame(step);
+    else el.textContent = to;
+  }
+  requestAnimationFrame(step);
+}
+ 
+function flashStat(el){
+  if(!el) return;
+  var box = el.closest('.stat-box');
+  if(!box) return;
+  // Flash green → back
+  box.style.transition = 'background .15s';
+  box.style.background = 'var(--gold-light)';
+  box.style.transform = 'scale(1.06)';
+  box.style.transition = 'transform .15s, background .15s';
+  setTimeout(function(){
+    box.style.background = '';
+    box.style.transform = '';
+    box.style.transition = 'transform .35s cubic-bezier(.175,.885,.32,1.275), background .35s';
+  }, 180);
+}
+ 
+function updateStats(){
+  var total = document.querySelectorAll('.appt-row').length;
+  var sv  = document.getElementById('statVandaag');
+  var sw  = document.getElementById('statWeek');
+  var sn  = document.getElementById('statNoshows');
+  var sub = document.getElementById('statVandaagSub');
+  var curV = sv ? parseInt(sv.textContent) : total + 1;
+  var curW = sw ? parseInt(sw.textContent) : total + 14;
+  animateNumber(sv, curV, total, 600);
+  animateNumber(sw, curW, total + 13, 600);
+  // No-shows stays 0 but still flash it
+  flashStat(sv);
+  flashStat(sw);
+  flashStat(sn);
+  if(sub) sub.textContent = total === 1 ? '↑ afspraak' : '↑ afspraken';
+}
+ 
+function confirmAppt(id, btn){
+  btn.classList.add('confirmed');
+  // Small bounce on the row
+  var row = btn.closest('.appt-row');
+  if(row){
+    row.style.transition = 'transform .2s cubic-bezier(.175,.885,.32,1.275), background .2s';
+    row.style.background = '#f0faf4';
+    row.style.transform = 'scale(1.02)';
+    setTimeout(function(){ row.style.transform = ''; row.style.background = ''; }, 300);
+  }
+}
+ 
+function removeAppt(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  // 1. Slide right + fade
+  el.style.transition = 'opacity .25s ease, transform .25s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'translateX(40px)';
+  setTimeout(function(){
+    // 2. Collapse height smoothly
+    el.style.transition = 'height .3s ease, padding .3s ease, margin .3s ease, border .3s ease';
+    el.style.overflow = 'hidden';
+    el.style.height = el.offsetHeight + 'px';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        el.style.height = '0';
+        el.style.paddingTop = '0';
+        el.style.paddingBottom = '0';
+        el.style.marginTop = '0';
+        el.style.marginBottom = '0';
+        el.style.borderWidth = '0';
+      });
+    });
+    setTimeout(function(){
+      el.remove();
+      updateStats();
+    }, 320);
+  }, 260);
 }
 function switchView(view){
   var bv=document.getElementById('view-barber');
@@ -1523,7 +1624,7 @@ function switchView(view){
     bc.className='view-btn vc-active'; bb.className='view-btn vb-inactive';
   }
 }
-
+ 
 // ── FAQ ──
 function toggleFaq(btn){
   var body=btn.nextElementSibling;
@@ -1532,7 +1633,8 @@ function toggleFaq(btn){
   body.style.display=open?'none':'block';
   if(arrow) arrow.textContent=open?'\u25be':'\u25b4';
 }
-
+ 
+// ── SET DEFAULT DATES �
 // ── SET DEFAULT DATES ──
 var today=new Date().toISOString().split('T')[0];
 var di=document.getElementById('dateInput');
@@ -1542,3 +1644,4 @@ if(cd){ cd.min=today; cd.value=today; }
 </script>
 </body>
 </html>
+ 
